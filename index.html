@@ -1,0 +1,3353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radiological Facility Inspection Checklist</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b4f8a%22%2F%3E%3Cpath%20d%3D%22M13.5%2011.67L10.2%205.95A11.6%2011.6%200%200%201%2021.8%205.95L18.5%2011.67A5.0%205.0%200%200%200%2013.5%2011.67ZM21.0%2016.0L27.6%2016.0A11.6%2011.6%200%200%201%2021.8%2026.05L18.5%2020.33A5.0%205.0%200%200%200%2021.0%2016.0ZM13.5%2020.33L10.2%2026.05A11.6%2011.6%200%200%201%204.4%2016.0L11.0%2016.0A5.0%205.0%200%200%200%2013.5%2020.33Z%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.9%22%20fill%3D%22%230b4f8a%22%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230b4f8a%22%2F%3E%3Cpath%20d%3D%22M13.5%2011.67L10.2%205.95A11.6%2011.6%200%200%201%2021.8%205.95L18.5%2011.67A5.0%205.0%200%200%200%2013.5%2011.67ZM21.0%2016.0L27.6%2016.0A11.6%2011.6%200%200%201%2021.8%2026.05L18.5%2020.33A5.0%205.0%200%200%200%2021.0%2016.0ZM13.5%2020.33L10.2%2026.05A11.6%2011.6%200%200%201%204.4%2016.0L11.0%2016.0A5.0%205.0%200%200%200%2013.5%2020.33Z%22%20fill%3D%22%23ffffff%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%222.9%22%20fill%3D%22%230b4f8a%22%2F%3E%3C%2Fsvg%3E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Inspection">
+<style>
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --ink:#101418; --ink2:#3c4650; --line:#c3ccd6;
+  --line2:#e2e8ee; --accent:#0b4f8a; --accent2:#e8f1fa;
+  --ok:#0d6b2f; --okbg:#e6f4ea; --bad:#a8071a; --badbg:#fdecee;
+  --na:#5a4a1f; --nabg:#fbf3dd; --nv:#3f3f46; --nvbg:#eceef1;
+  --crit:#7a0510; --maj:#b5480a; --min:#6b5c00;
+  --tap:52px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.hide{display:none !important}
+
+/* ---------- shell ---------- */
+#app{max-width:1000px;margin:0 auto;padding:0 12px 140px}
+.topbar{
+  position:sticky;top:0;z-index:40;background:var(--panel);
+  border-bottom:2px solid var(--line);margin:0 -12px;padding:8px 12px;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.topbar .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* Safari below 14.1 ignores gap on flex containers; margins keep those
+   builds legible. Modern builds collapse the margin against the gap. */
+@supports not (inset:0){
+  .topbar .row1>*{margin-right:10px}
+  .btnrow>*,.sigfoot>*,.bulkrow>*,.chips>*{margin:0 8px 8px 0}
+  .actionbar .in>*{margin:0 9px 0 0}
+}
+.bootmsg{
+  border:2px solid #d9a406;background:#fbf3dd;border-radius:8px;padding:16px 18px;
+  font-size:14.5px;color:#5f4c14;line-height:1.5;
+}
+.bootmsg b{color:#3c2f08}
+.bootmsg p{margin:9px 0 0}
+.brand{font-weight:700;font-size:15px;letter-spacing:.2px}
+.logo{width:26px;height:26px;flex:none;display:block;border-radius:6px}
+.brandwrap{display:flex;align-items:center;gap:9px;min-width:0}
+.sig .f{margin-bottom:10px}
+.refchip{
+  font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:var(--accent2);color:var(--accent);border:1px solid #b8d3ea;
+  padding:6px 8px;border-radius:5px;white-space:nowrap;
+}
+.spacer{flex:1}
+.pbarwrap{margin-top:8px}
+.pbar{height:10px;background:var(--line2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.pbar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .18s}
+.pbar.done>i{background:var(--ok)}
+.pstats{display:flex;gap:14px;flex-wrap:wrap;margin-top:5px;font-size:13px;color:var(--ink2)}
+.pstats b{color:var(--ink)}
+
+h1{font-size:22px;margin:18px 0 4px}
+h2{font-size:17px;margin:0}
+.lede{color:var(--ink2);font-size:14px;margin:0 0 16px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:14px 0}
+.card>.hd{padding:12px 14px;border-bottom:1px solid var(--line2);font-weight:700}
+
+/* ---------- forms ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;padding:14px}
+.f{display:flex;flex-direction:column;gap:5px}
+.f>label{font-size:13px;font-weight:600;color:var(--ink2)}
+.f>label .req{color:var(--bad)}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{
+  min-height:var(--tap);padding:10px 11px;border:1.5px solid var(--line);
+  border-radius:6px;background:#fff;width:100%;
+}
+textarea{min-height:74px;resize:vertical;line-height:1.4}
+input:focus,select:focus,textarea:focus{outline:3px solid #7fb2dd;outline-offset:0;border-color:var(--accent)}
+input.err,select.err,textarea.err{border-color:var(--bad);background:#fff7f8}
+select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 50%);background-position:calc(100% - 18px) 22px,calc(100% - 13px) 22px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+
+.btn{
+  min-height:var(--tap);padding:10px 16px;border:1.5px solid var(--line);
+  background:#fff;border-radius:7px;font-weight:600;
+}
+@media(hover:hover){.btn:hover{background:#f0f4f8}}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(hover:hover){.btn.pri:hover{background:#093f70}}
+.btn.danger{color:var(--bad);border-color:#e6b8be}
+.btn.sm{min-height:40px;padding:7px 12px;font-size:14px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;padding:0 14px 14px}
+
+/* ---------- category picker ---------- */
+.catlist{display:grid;gap:10px;padding:14px}
+.cat{
+  display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;
+  padding:14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;
+}
+@media(hover:hover){.cat:hover:not(:disabled){border-color:var(--accent);background:var(--accent2)}}
+.cat:disabled{opacity:.5;cursor:not-allowed}
+.cat .code{
+  flex:none;width:44px;height:44px;border-radius:7px;background:var(--accent2);
+  color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:15px;
+  border:1px solid #b8d3ea;
+}
+.cat .nm{font-weight:600}
+.cat .sub{font-size:13px;color:var(--ink2);margin-top:2px}
+.pending{font-size:11px;font-weight:700;letter-spacing:.4px;color:#8a6d1f;background:#fbf3dd;border:1px solid #e3d29a;padding:3px 6px;border-radius:4px;text-transform:uppercase;margin-left:6px}
+
+/* ---------- sections ---------- */
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin:14px 0;overflow:hidden}
+.sec.gated{opacity:.72;background:#fafbfc}
+.sechd{
+  display:flex;align-items:center;gap:12px;width:100%;padding:14px;
+  background:#fff;border:0;border-bottom:1px solid var(--line2);text-align:left;
+  min-height:var(--tap);
+}
+@media(hover:hover){.sechd:hover{background:#f5f8fb}}
+.sechd .tw{flex:none;width:16px;font-size:13px;color:var(--ink2);transition:transform .15s}
+.sec.open .sechd .tw{transform:rotate(90deg)}
+.sechd .ttl{flex:1;font-weight:700;font-size:16px}
+.secmeta{display:flex;align-items:center;gap:8px;flex:none}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line);flex:none}
+.dot.part{background:#d9a406}
+.dot.full{background:var(--ok)}
+.dot.flag{background:var(--bad)}
+.count{font:600 13px/1 ui-monospace,Menlo,monospace;color:var(--ink2);white-space:nowrap}
+.secbody{padding:0 14px 14px}
+.sec:not(.open) .secbody{display:none}
+.secintro{font-size:13px;color:var(--ink2);padding:12px 0 0;border-bottom:1px dashed var(--line2);padding-bottom:12px}
+.bulkrow{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px;border-bottom:1px solid var(--line2);margin-bottom:4px}
+.gatenote{
+  padding:11px 14px;background:#f7f9fb;border-top:1px solid var(--line2);
+  font-size:13px;color:var(--ink2);
+}
+.na-tag{
+  font:600 12px/1 -apple-system,sans-serif;color:var(--ink2);
+  background:#eef2f6;border:1px solid var(--line2);padding:5px 8px;border-radius:4px;white-space:nowrap;
+}
+
+/* ---------- item card ---------- */
+.item{border:1px solid var(--line2);border-radius:7px;margin:12px 0;background:#fff}
+.item.answered{border-left:5px solid var(--ok)}
+.item.s-non_compliant{border-left:5px solid var(--bad)}
+.item.s-na{border-left:5px solid #c9a227}
+.item.s-not_verified{border-left:5px solid #7b8794}
+.item.miss{box-shadow:0 0 0 2px #f3b6bd}
+.item.jump{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 4px #ffd54a}100%{box-shadow:0 0 0 4px rgba(255,213,74,0)}}
+.itemhd{padding:12px 13px 10px}
+.itemid{
+  font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:#5b6873;
+  background:#f0f3f6;border:1px solid var(--line2);padding:4px 6px;border-radius:4px;
+}
+.itemtxt{margin:8px 0 0;font-size:15.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;align-items:center}
+.chip{font-size:11.5px;padding:4px 7px;border-radius:4px;background:#eef2f6;color:var(--ink2);border:1px solid var(--line2)}
+.chip.ref{background:#f0f6fb;color:#0b4f8a;border-color:#cfe2f2}
+.chip.pin{background:#fff;border-style:dashed}
+.gbtn{font-size:13px;padding:8px 14px;border-radius:5px;border:1px solid var(--line);background:#fff;font-weight:600;min-height:44px}
+.guide{
+  margin:10px 13px 0;padding:11px 12px;background:#f7f9fb;border:1px solid var(--line2);
+  border-left:3px solid var(--accent);border-radius:5px;font-size:13.5px;color:var(--ink2);
+}
+.guide .ev{margin-top:8px;font-size:12.5px}
+.guide .ev b{color:var(--ink)}
+
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:11px 13px 12px}
+@media(max-width:620px){.states{grid-template-columns:repeat(2,1fr)}}
+.st{
+  min-height:var(--tap);border:1.5px solid var(--line);border-radius:7px;background:#fff;
+  font-weight:600;font-size:14px;padding:8px 6px;line-height:1.2;
+}
+@media(hover:hover){.st:hover{background:#f2f5f8}}
+.st[aria-pressed=true]{color:#fff;border-color:transparent}
+.st.c[aria-pressed=true]{background:var(--ok)}
+.st.n[aria-pressed=true]{background:var(--bad)}
+.st.a[aria-pressed=true]{background:#8a6d1f}
+.st.v[aria-pressed=true]{background:var(--nv)}
+.bulkflag{
+  display:inline-block;font:700 10px/1 -apple-system,sans-serif;letter-spacing:.5px;
+  text-transform:uppercase;color:#8a6d1f;background:#fbf3dd;border:1px solid #e3d29a;
+  padding:3px 5px;border-radius:3px;margin-left:6px;vertical-align:middle;
+}
+.cond{padding:0 13px 13px;display:grid;gap:11px}
+.cond.c{background:var(--okbg);border-top:1px solid #bfe0c9}
+.cond.n{background:var(--badbg);border-top:1px solid #f0c3c9}
+.cond.a{background:var(--nabg);border-top:1px solid #e6d6a4}
+.cond.v{background:var(--nvbg);border-top:1px solid #d7dbe0}
+.cond{padding-top:12px}
+.cond .two{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:620px){.cond .two{grid-template-columns:1fr}}
+.hint{font-size:12.5px;color:var(--ink2);margin-top:-2px}
+.hint b{color:#b5480a}
+.meas{background:#fff;border:1.5px solid var(--line);border-radius:6px;padding:11px}
+.meas .lb{font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.meas .in{display:flex;gap:8px;align-items:center}
+.meas .in input{max-width:190px}
+.meas .un{font-weight:600;color:var(--ink2);white-space:nowrap}
+.meas .thr{font-size:12.5px;color:var(--ink2);margin-top:7px}
+.meas .verdict{font-weight:700;padding:3px 8px;border-radius:4px;font-size:12.5px;margin-left:6px}
+.meas .verdict.p{background:var(--okbg);color:var(--ok)}
+.meas .verdict.f{background:var(--badbg);color:var(--bad)}
+
+/* ---------- inventory ---------- */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:0 14px 4px}
+table.inv{border-collapse:collapse;width:100%;min-width:1180px;font-size:14px}
+table.inv th,table.inv td{border:1px solid var(--line2);padding:5px 6px;text-align:left;vertical-align:middle}
+table.inv th{background:#eef2f6;font-size:12px;font-weight:700;color:var(--ink2);position:sticky;top:0}
+table.inv input,table.inv select{min-height:44px;padding:7px 8px;font-size:16px}
+table.inv td.calc{background:#f7f9fb;font-weight:600;white-space:nowrap}
+table.inv td.calc small{display:block;font-weight:400;color:var(--ink2);font-size:11px}
+.rm{min-height:40px;width:40px;padding:0;border:1.5px solid #e6b8be;background:#fff;color:var(--bad);border-radius:6px;font-weight:700}
+
+/* ---------- signatures ---------- */
+.sigs{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+@media(max-width:760px){.sigs{grid-template-columns:1fr}}
+.sig{border:1.5px solid var(--line);border-radius:8px;padding:12px;background:#fff}
+.sig h3{margin:0 0 4px;font-size:14px}
+.sig .who{font-size:13px;color:var(--ink2);margin-bottom:9px;min-height:19px}
+.padwrap{position:relative;border:1.5px dashed var(--line);border-radius:6px;background:#fcfdfe}
+.padwrap.signed{border-style:solid;border-color:var(--ok);background:#fff}
+canvas.pad{display:block;width:100%;height:150px;touch-action:none;-ms-touch-action:none;border-radius:5px;-webkit-user-select:none;user-select:none}
+.padph{position:absolute;inset:0;display:grid;place-items:center;color:#93a0ac;font-size:13px;pointer-events:none}
+.padwrap.signed .padph{display:none}
+.sigfoot{display:flex;align-items:center;gap:9px;margin-top:9px;flex-wrap:wrap}
+.sigfoot .ts{font-size:12px;color:var(--ink2)}
+
+/* ---------- validation ---------- */
+.vpanel{border:1.5px solid var(--bad);background:#fff;border-radius:8px;margin:14px 0}
+.vpanel.ok{border-color:var(--ok)}
+.vpanel>.hd{padding:12px 14px;font-weight:700;background:var(--badbg);border-bottom:1px solid #f0c3c9;color:var(--bad)}
+.vpanel.ok>.hd{background:var(--okbg);border-bottom-color:#bfe0c9;color:var(--ok)}
+.vlist{list-style:none;margin:0;padding:6px 0;max-height:340px;overflow:auto}
+.vlist li{border-bottom:1px solid var(--line2)}
+.vlist li:last-child{border-bottom:0}
+.vlist button{
+  display:block;width:100%;text-align:left;background:none;border:0;padding:11px 14px;
+  min-height:var(--tap);font-size:14px;
+}
+@media(hover:hover){.vlist button:hover{background:#f5f8fb}}
+.vlist .vid{font:600 11px ui-monospace,Menlo,monospace;color:#5b6873}
+.vlist .vmsg{display:block;margin-top:2px}
+
+/* ---------- footer bar ---------- */
+.actionbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--panel);
+  border-top:2px solid var(--line);padding:10px 12px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -2px 8px rgba(0,0,0,.08);
+}
+.actionbar .in{max-width:1000px;margin:0 auto;display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.savedot{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.savedot i{width:9px;height:9px;border-radius:50%;background:var(--ok);display:block}
+
+/* ---------- modal ---------- */
+.mask{position:fixed;inset:0;background:rgba(16,20,24,.55);z-index:80;display:grid;place-items:center;padding:16px}
+.modal{background:#fff;border-radius:10px;max-width:640px;width:100%;max-height:85vh;overflow:auto;-webkit-overflow-scrolling:touch;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.modal>.hd{padding:16px 18px;border-bottom:1px solid var(--line2);font-weight:700;font-size:17px}
+.modal>.bd{padding:16px 18px}
+.modal>.ft{padding:14px 18px;border-top:1px solid var(--line2);display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.rsm{display:flex;gap:11px;align-items:center;padding:11px;border:1px solid var(--line2);border-radius:7px;margin-bottom:9px}
+.rsm .g{flex:1;min-width:0}
+.rsm .t{font-weight:600;font-size:14px}
+.rsm .s{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.warnbox{background:#fbf3dd;border:1px solid #e3d29a;border-radius:6px;padding:11px 12px;font-size:13.5px;color:#5f4c14;margin-bottom:12px}
+
+/* ================= PRINT ================= */
+#printRoot{display:none}
+.pp-measure{position:absolute;left:-99999px;top:0;width:182mm;visibility:hidden}
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#fff;margin:0;padding:0}
+  #app,.actionbar,.mask{display:none !important}
+  #printRoot{display:block}
+}
+#printRoot,.pp-measure{
+  font:11px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#000;
+}
+.pp{
+  width:210mm;height:297mm;padding:14mm;background:#fff;position:relative;
+  page-break-after:always;break-after:page;overflow:hidden;
+}
+.pp:last-child{page-break-after:auto;break-after:auto}
+.pp .rh{
+  position:absolute;top:6mm;left:14mm;right:14mm;font-size:8.5px;color:#333;
+  border-bottom:.4pt solid #999;padding-bottom:1.5mm;display:flex;justify-content:space-between;gap:8mm;
+}
+.pp .rf{
+  position:absolute;bottom:6mm;left:14mm;right:14mm;font-size:8.5px;color:#333;
+  border-top:.4pt solid #999;padding-top:1.5mm;display:flex;justify-content:space-between;gap:8mm;
+}
+.pp .body{position:relative;height:100%}
+.pt{font-size:19px;font-weight:700;margin:0 0 1mm}
+.pst{font-size:12px;margin:0 0 4mm;color:#333}
+.ph2{font-size:13px;font-weight:700;margin:5mm 0 2mm;padding-bottom:1mm;border-bottom:1pt solid #000}
+.ph3{font-size:11.5px;font-weight:700;margin:3.5mm 0 1.5mm;background:#eceff2;padding:1.4mm 2mm;border-left:2.5pt solid #333}
+table.pk{border-collapse:collapse;width:100%;font-size:10px;margin:0 0 2mm}
+table.pk th,table.pk td{border:.5pt solid #666;padding:1.3mm 1.6mm;text-align:left;vertical-align:top}
+table.pk th{background:#eceff2;font-weight:700;font-size:9.5px}
+table.pk td.n{white-space:nowrap}
+.kv{display:grid;grid-template-columns:44mm 1fr;gap:0;font-size:10.5px;border:.5pt solid #666;margin-bottom:2mm}
+.kv>div{padding:1.3mm 2mm;border-bottom:.4pt solid #ccc}
+.kv>div:nth-child(odd){background:#f4f6f8;font-weight:600}
+.pitem{border:.5pt solid #999;margin-bottom:1.6mm;page-break-inside:avoid}
+.pitem>.a{display:flex;gap:2mm;padding:1.5mm 2mm;border-bottom:.4pt solid #ccc;align-items:flex-start}
+.pitem .pid{font:700 9px ui-monospace,Menlo,monospace;flex:none;width:19mm}
+.pitem .ptx{flex:1;font-size:10px}
+.pitem .pstate{flex:none;font-weight:700;font-size:9.5px;padding:.7mm 1.6mm;border:.5pt solid #333;white-space:nowrap}
+.pstate.S-compliant{background:#e6f4ea}
+.pstate.S-non_compliant{background:#fdecee}
+.pstate.S-na{background:#fbf3dd}
+.pstate.S-not_verified{background:#eceef1}
+.pstate.S-out_of_scope{background:#f2f2f2;color:#555}
+.pitem>.b{padding:1.4mm 2mm;font-size:9.5px;background:#fafbfc}
+.pitem>.b .r{display:flex;gap:2mm;margin-bottom:.7mm}
+.pitem>.b .r:last-child{margin-bottom:0}
+.pitem>.b .k{font-weight:700;flex:none;width:26mm}
+.sevtag{font-weight:700;padding:.4mm 1.4mm;border:.5pt solid #333;font-size:9px}
+.sevtag.critical{background:#f6cdd2}
+.sevtag.major{background:#fadfc6}
+.sevtag.minor{background:#f7f2c9}
+.psig{border:.5pt solid #666;padding:2.5mm;height:44mm;display:flex;flex-direction:column}
+.psig .t{font-weight:700;font-size:10.5px;margin-bottom:1.5mm}
+.psig .im{flex:1;border-bottom:.5pt solid #333;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1mm}
+.psig .im img{max-height:26mm;max-width:100%}
+.psig .m{font-size:9.5px;margin-top:1.5mm}
+.pnote{font-size:9px;color:#444;font-style:italic;margin-top:1.5mm}
+.pbadge{display:inline-block;border:.6pt solid #000;padding:.6mm 1.8mm;font-size:9px;font-weight:700;margin-left:2mm}
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="max-width:640px;margin:40px auto;padding:20px;border:2px solid #a8071a;
+              border-radius:8px;font:16px/1.5 -apple-system,system-ui,sans-serif">
+    <b>JavaScript is switched off.</b>
+    <p>This checklist cannot run without it. Enable JavaScript and reload.</p>
+  </div>
+</noscript>
+
+<div id="app">
+
+  <!-- ===== top bar ===== -->
+  <div class="topbar" id="topbar">
+    <div class="row1">
+      <span class="brandwrap"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0b4f8a"/><path d="M13.5 11.67L10.2 5.95A11.6 11.6 0 0 1 21.8 5.95L18.5 11.67A5.0 5.0 0 0 0 13.5 11.67ZM21.0 16.0L27.6 16.0A11.6 11.6 0 0 1 21.8 26.05L18.5 20.33A5.0 5.0 0 0 0 21.0 16.0ZM13.5 20.33L10.2 26.05A11.6 11.6 0 0 1 4.4 16.0L11.0 16.0A5.0 5.0 0 0 0 13.5 20.33Z" fill="#ffffff"/><circle cx="16" cy="16" r="2.9" fill="#0b4f8a"/></svg><span class="brand">Radiological Facility Inspection</span></span>
+      <span class="refchip hide" id="tbRef"></span>
+      <span class="spacer"></span>
+      <span class="count" id="tbCat"></span>
+    </div>
+    <div class="pbarwrap hide" id="tbProg">
+      <div class="pbar" id="pbar"><i></i></div>
+      <div class="pstats">
+        <span><b id="pDone">0</b> / <b id="pTotal">0</b> items</span>
+        <span id="pOut" class="hide"></span>
+        <span id="pFind"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== screen 1: category ===== -->
+  <div id="scPick">
+    <h1>Start an inspection</h1>
+    <p class="lede" id="pickLede"></p>
+    <div class="card">
+      <div class="hd">Facility category</div>
+      <div class="catlist" id="catList">
+        <div class="bootmsg">
+          <b>This page has not started.</b>
+          <p>The checklist is drawn by JavaScript. Seeing this message means the
+          script did not run — the page itself loaded correctly.</p>
+          <p><b>On an iPad or iPhone</b> this normally means the file was opened
+          from the Files app, Mail, or Messages. Those use a preview that does not
+          run JavaScript. Open the file in <b>Safari</b> from a web address, or use
+          an app with a real built-in browser.</p>
+          <p>On a computer, check that JavaScript is enabled.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="hd">Saved inspections</div>
+      <div id="savedList" style="padding:14px"></div>
+    </div>
+  </div>
+
+  <!-- ===== screen 2: form ===== -->
+  <div id="scForm" class="hide">
+    <h1 id="fTitle">Inspection</h1>
+    <p class="lede" id="fSub"></p>
+
+    <div class="card">
+      <div class="hd">Inspection header</div>
+      <div class="grid" id="hdrGrid"></div>
+    </div>
+
+    <div class="card hide" id="invCard">
+      <div class="hd">Source inventory</div>
+      <div class="tblwrap">
+        <table class="inv">
+          <thead><tr>
+            <th style="min-width:118px">Radionuclide</th>
+            <th style="min-width:118px">Serial number</th>
+            <th style="min-width:104px">Activity</th>
+            <th style="min-width:84px">Unit</th>
+            <th style="min-width:132px">Activity date</th>
+            <th style="min-width:126px">Decay-corrected</th>
+            <th style="min-width:132px">Location</th>
+            <th style="min-width:132px">Leak test date</th>
+            <th style="min-width:126px">Leak result</th>
+            <th style="min-width:104px">Reconciled</th>
+            <th style="width:48px"></th>
+          </tr></thead>
+          <tbody id="invBody"></tbody>
+        </table>
+      </div>
+      <div class="btnrow">
+        <button class="btn sm" id="invAdd">+ Add source row</button>
+        <span class="hint" style="align-self:center">Decay-corrected to the inspection date.</span>
+      </div>
+    </div>
+
+    <div id="secHost"></div>
+
+    <div class="card">
+      <div class="hd">Signatures</div>
+      <div class="sigs">
+        <div class="sig">
+          <h3>Inspector</h3>
+          <div class="f"><label for="signame_inspector">Name <span class="req">*</span></label><input type="text" id="signame_inspector" placeholder="Full name of signatory"></div>
+          <div class="padwrap" id="padwrap_inspector">
+            <canvas class="pad" id="pad_inspector"></canvas>
+            <div class="padph">Sign here</div>
+          </div>
+          <div class="sigfoot">
+            <button class="btn sm" data-clearsig="inspector">Clear</button>
+            <span class="ts" id="sigTs_inspector"></span>
+          </div>
+        </div>
+        <div class="sig">
+          <h3>Facility representative</h3>
+          <div class="f"><label for="signame_representative">Name <span class="req">*</span></label><input type="text" id="signame_representative" placeholder="Full name of signatory"></div>
+          <div class="padwrap" id="padwrap_representative">
+            <canvas class="pad" id="pad_representative"></canvas>
+            <div class="padph">Sign here</div>
+          </div>
+          <div class="sigfoot">
+            <button class="btn sm" data-clearsig="representative">Clear</button>
+            <span class="ts" id="sigTs_representative"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="vHost"></div>
+  </div>
+
+  <!-- ===== action bar ===== -->
+  <div class="actionbar hide" id="actionbar">
+    <div class="in">
+      <button class="btn pri" id="btnPdf">Export PDF</button>
+      <button class="btn" id="btnJson">Export JSON</button>
+      <button class="btn" id="btnCheck">Check completeness</button>
+      <span class="spacer"></span>
+      <span class="savedot"><i id="saveDot"></i><span id="saveTxt">saved</span></span>
+      <button class="btn sm" id="btnHome">Inspections</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalHost"></div>
+<div id="printRoot"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   RADIOLOGICAL FACILITY INSPECTION CHECKLIST  —  offline single file
+   Inspection only. All seven facility categories.
+   Regulator-neutral: set the authority name and the governing instrument
+   in the REGULATOR block below.
+
+   --- EDITING THE CHECKLIST -------------------------------------------
+   All content lives in the DATA BLOCK below (HALF_LIVES, CATEGORIES,
+   HEADER_FIELDS, SECTIONS, ITEMS). Nothing below the line marked
+   "END DATA BLOCK" needs to be touched to add or reword checklist items.
+   ===================================================================== */
+
+const APP = { schemaVersion: 3, build: "3.0" };
+
+/* ---------------------------------------------------------------------
+   REGULATOR IDENTITY
+   The tool ships regulator-neutral. Set these two strings to the
+   authority and the governing instrument you inspect under; they appear
+   on screen, in the PDF, and in every item's regulatory reference.
+--------------------------------------------------------------------- */
+const REGULATOR = {
+  name:       "the regulator",          // e.g. "National Radiation Authority"
+  shortName:  "the regulator",          // used inline in item text
+  instrument: "national regulations"    // e.g. "Radiation Protection Act 20XX"
+};
+const REG_INSTRUMENT = REGULATOR.instrument;
+
+/* ============================ DATA BLOCK ============================ */
+
+/* Half-lives in days. Values are current evaluated data; where the
+   reference document differs (it gives Cs-137 as 30.17 y) the evaluated
+   value is used. `display` is what the inspector sees. */
+const Y = 365.25;
+const HALF_LIVES = {
+  "Cs-137": { d: 30.08 * Y,   display: "30.08 y" },
+  "Co-60":  { d: 5.2711 * Y,  display: "5.271 y" },
+  "Ir-192": { d: 73.827,      display: "73.83 d" },
+  "I-131":  { d: 8.0252,      display: "8.025 d" },
+  "Tc-99m": { d: 6.0067 / 24, display: "6.007 h" },
+  "F-18":   { d: 109.77 / 1440, display: "109.8 min" },
+  "Lu-177": { d: 6.647,       display: "6.647 d" },
+  "I-125":  { d: 59.407,      display: "59.41 d" },
+  "Co-57":  { d: 271.74,      display: "271.7 d" },
+  "Am-241": { d: 432.6 * Y,   display: "432.6 y" },
+  "Ra-226": { d: 1600 * Y,    display: "1600 y" },
+  "Ni-63":  { d: 101.2 * Y,   display: "101.2 y" },
+  "H-3":    { d: 12.32 * Y,   display: "12.32 y" },
+  "Gd-153": { d: 240.4,       display: "240.4 d" },
+  "Sr-90":  { d: 28.79 * Y,   display: "28.79 y" },
+  "Ba-133": { d: 10.551 * Y,  display: "10.55 y" }
+};
+
+const ACTIVITY_UNITS = ["Bq","kBq","MBq","GBq","TBq","Ci","mCi","µCi"];
+
+/* Seven categories (document's six, with Category 2 split into 2A/2B).
+   `enabled:true` = checklist content not yet authored in this build. */
+const CATEGORIES = [
+  { id:"nucmed", code:"1", name:"Nuclear medicine (unsealed sources)",
+    sub:"Hot lab, radiopharmacy, SPECT/PET, therapy rooms, delay tanks",
+    sourceInventory:true, enabled:true },
+  { id:"linac", code:"2A", name:"External beam radiotherapy — linear accelerators",
+    sub:"Machine-produced radiation; neutron activation above ~10 MV",
+    sourceInventory:true, enabled:true },
+  { id:"gammaknife", code:"2B", name:"External beam radiotherapy — Gamma Knife / Co-60 teletherapy",
+    sub:"Sealed Co-60, Category 1 source; entirely different problem from a linac",
+    sourceInventory:true, enabled:true },
+  { id:"brachy", code:"3", name:"Brachytherapy (HDR / LDR)",
+    sub:"Ir-192 or Co-60 afterloader; legacy Cs-137, I-125, Ra-226 holdings",
+    sourceInventory:true, enabled:true },
+  { id:"bloodirr", code:"4", name:"Blood irradiators (Cs-137)",
+    sub:"Category 1–2 sealed source; security-critical",
+    sourceInventory:true, enabled:true },
+  { id:"diagnostic", code:"5", name:"Diagnostic radiology / imaging",
+    sub:"X-ray, CT, fluoroscopy, mammography, dental, mobile",
+    sourceInventory:false, sourceInventoryUnlockedBy:"DX.SRC-01", enabled:true },
+  { id:"labsources", code:"6", name:"Laboratory and ancillary sealed sources",
+    sub:"Check sources, flood sources, Ni-63 ECD, Gd-153 DXA, tritium signs, Am-241",
+    sourceInventory:true, enabled:true }
+];
+
+/* Header fields. `cats` limits a field to certain categories; absent = all. */
+const HEADER_FIELDS = [
+  { k:"facilityName", label:"Facility name", type:"text", required:true },
+  { k:"department", label:"Department / unit", type:"text", required:true },
+  { k:"licenceRef", label:"Licence / registration reference", type:"text", required:true },
+  { k:"inspectionDate", label:"Inspection date", type:"date", required:true },
+  { k:"inspectionTime", label:"Inspection time", type:"time", required:true },
+  { k:"inspectors", label:"Inspector name(s)", type:"text", required:true,
+    ph:"Separate multiple names with a semicolon" },
+  { k:"facilityRepresentative", label:"Accompanying facility representative", type:"text", required:true },
+  { k:"inspectionType", label:"Inspection type", type:"select", required:true, options:[
+      ["routine","Routine"],["follow_up","Follow-up"],["reactive","Reactive"]] },
+  { k:"previousInspectionRef", label:"Previous inspection reference", type:"text", required:false,
+    ph:"Leave blank if none" },
+  /* category-specific */
+  { k:"unitStatus", label:"Status of the unit", type:"select", required:true,
+    cats:["bloodirr","gammaknife","brachy"], options:[
+      ["in_service","In clinical service"],
+      ["standby","Retained on standby"],
+      ["disused","Disused — no intention to return to service"]] }
+];
+
+const NV_REASONS = [
+  ["access_denied","Access denied"],
+  ["equipment_in_use","Equipment in use / clinical activity in progress"],
+  ["records_unavailable","Records unavailable"],
+  ["other","Other (specify)"]
+];
+
+const SEVERITIES = [["critical","Critical"],["major","Major"],["minor","Minor"]];
+
+/* ---------------------------------------------------------------------
+   SECTIONS  —  all seven categories
+
+   Order convention:
+     10  authorisation            60  personnel
+     15-18 category gateway       70  instrumentation
+     20  source inventory         80  emergency
+     30  security                 90  records
+     40  leak testing            120  closure
+     50-59 category-specific technical sections
+
+   appliesWhen: null, or { any:[cond,...] } / { all:[cond,...] }
+   cond = { field:<header key>, in:[values] }.  Nothing is gated at
+   present; the machinery is retained for conditional sections.
+--------------------------------------------------------------------- */
+const ALL_CATS = ["nucmed","linac","gammaknife","brachy","bloodirr","diagnostic","labsources"];
+const SEALED   = ["nucmed","gammaknife","brachy","bloodirr","labsources"];
+
+const SECTIONS = [
+  { id:"sec.auth", order:10, title:"Authorisation and licensing status",
+    cats:ALL_CATS, appliesWhen:null, intro:null },
+
+  /* category gateways — run before the inventory */
+  { id:"sec.dx.verify", order:15, title:"Verification that no radioactive material is present",
+    cats:["diagnostic"], appliesWhen:null,
+    intro:"The negative finding is the basis for the whole simplified pathway. If a source is found, the source inventory table opens above and the source is recorded on this inspection." },
+
+  { id:"sec.ls.hunt", order:18, title:"Comprehensive source hunt and reconciliation",
+    cats:["labsources"], appliesWhen:null,
+    intro:"An active search, not a records review. The negative record — areas searched with a nil result — is what allows a future auditor to conclude the search was complete." },
+
+  { id:"sec.inventory", order:20, title:"Source inventory and register reconciliation",
+    cats:SEALED, appliesWhen:null,
+    intro:"Complete the source inventory table above before working this section." },
+
+  { id:"sec.security", order:30, title:"Physical security and access control",
+    cats:SEALED, appliesWhen:null, intro:null },
+
+  { id:"sec.leak", order:40, title:"Leak testing and contamination control",
+    cats:SEALED, appliesWhen:null, intro:null },
+
+  /* ---- category-specific technical sections ---- */
+  { id:"sec.rp", order:50, title:"Radiation protection — engineering and workplace",
+    cats:["bloodirr"], appliesWhen:null, intro:null },
+
+  { id:"sec.nm.hotlab", order:50, title:"Hot laboratory, radiopharmacy and dispensing",
+    cats:["nucmed"], appliesWhen:null, intro:null },
+  { id:"sec.nm.contam", order:52, title:"Contamination control and monitoring",
+    cats:["nucmed"], appliesWhen:null,
+    intro:"The dominant hazard in this category is surface and subsurface contamination, not external dose." },
+  { id:"sec.nm.waste", order:54, title:"Radioactive waste, decay storage and discharges",
+    cats:["nucmed"], appliesWhen:null, intro:null },
+  { id:"sec.nm.patient", order:56, title:"Patient, carer and public protection",
+    cats:["nucmed"], appliesWhen:null, intro:null },
+
+  { id:"sec.la.bunker", order:50, title:"Bunker, shielding and access control",
+    cats:["linac"], appliesWhen:null, intro:null },
+  { id:"sec.la.machine", order:52, title:"Machine safety systems and interlocks",
+    cats:["linac"], appliesWhen:null, intro:null },
+  { id:"sec.la.qa", order:54, title:"Dosimetry, calibration and quality assurance",
+    cats:["linac"], appliesWhen:null, intro:null },
+
+  { id:"sec.gk.unit", order:50, title:"Unit safety, shielding and source integrity",
+    cats:["gammaknife"], appliesWhen:null,
+    intro:"192 or 201 sealed Co-60 sources, Category 1 in aggregate. This is not an equipment inspection." },
+
+  { id:"sec.bt.hdr", order:50, title:"HDR afterloader safety",
+    cats:["brachy"], appliesWhen:null, intro:null },
+  { id:"sec.bt.ldr", order:52, title:"Legacy LDR and manually handled sources",
+    cats:["brachy"], appliesWhen:null,
+    intro:"Ra-226 is the highest-priority legacy item. If the institution ever ran a radium programme, assume sources may remain until proven otherwise." },
+
+  { id:"sec.dx.equip", order:50, title:"Equipment register and operational status",
+    cats:["diagnostic"], appliesWhen:null, intro:null },
+  { id:"sec.dx.shield", order:52, title:"Room shielding and protective equipment",
+    cats:["diagnostic"], appliesWhen:null, intro:null },
+  { id:"sec.dx.qa", order:54, title:"Quality assurance and dose optimisation",
+    cats:["diagnostic"], appliesWhen:null, intro:null },
+
+  { id:"sec.ls.equip", order:50, title:"Sources embedded in equipment",
+    cats:["labsources"], appliesWhen:null,
+    intro:"Sources treated as accessories to equipment are omitted from the register, and leave with the equipment when it is scrapped." },
+  { id:"sec.ls.store", order:52, title:"Storage, decay store and consolidation",
+    cats:["labsources"], appliesWhen:null, intro:null },
+
+  /* ---- shared back sections ---- */
+  { id:"sec.personnel", order:60, title:"Personnel, competence, and dosimetry",
+    cats:ALL_CATS, appliesWhen:null, intro:null },
+
+  { id:"sec.instruments", order:70, title:"Monitoring instrumentation",
+    cats:ALL_CATS, appliesWhen:null, intro:null },
+
+  { id:"sec.emergency", order:80, title:"Emergency preparedness",
+    cats:ALL_CATS, appliesWhen:null, intro:null },
+
+  { id:"sec.records", order:90, title:"Records and documentation",
+    cats:ALL_CATS, appliesWhen:null, intro:null },
+
+  { id:"sec.closure", order:120, title:"Inspection closure",
+    cats:ALL_CATS, appliesWhen:null, intro:null }
+];
+
+/* ---------------------------------------------------------------------
+   ITEMS
+   id   — X.* cross-cutting, reused across categories.
+          NM/LA/GK/BT/BI/DX/LS.* are specific to one category.
+   ref  — instrument level only. ref.national is a deliberately un-pinned
+          string: do not invent clause numbers for national implementing
+          regulations.
+   guidance — only where it carries a threshold, a specific fact, or a
+          trap. Omitted wherever the item speaks for itself.
+   measurement — { label, unit, threshold, comparator, note }; threshold
+          null = record the value, no automatic verdict.
+   suggestSeverity — displayed as a hint. Never pre-selected.
+--------------------------------------------------------------------- */
+const ITEMS = [
+
+/* =====================================================================
+   CROSS-CUTTING ITEMS  (X.*)  —  written once, tagged to categories
+   ===================================================================== */
+
+/* ---- AUTHORISATION (all categories) ---- */
+{ id:"X.AUTH-01", section:"sec.auth", order:10, cats:ALL_CATS,
+  text:"A current authorisation or registration covering the practice is in force and was produced for inspection.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Authorisation certificate","Licence schedule"], suggestSeverity:"critical" },
+
+{ id:"X.AUTH-02", section:"sec.auth", order:20, cats:ALL_CATS,
+  text:"The scope of the authorisation matches the practice actually carried out and the equipment or sources actually present.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Authorisation schedule","Equipment/source list"], suggestSeverity:"major" },
+
+{ id:"X.AUTH-03", section:"sec.auth", order:30, cats:ALL_CATS,
+  text:"All changes since the previous inspection — location, status, responsible persons, equipment added or removed — have been notified to the regulator within the required period.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Includes a change of RPO and equipment moved between rooms.",
+  evidence:["Notification correspondence","Previous inspection report"], suggestSeverity:"major" },
+
+{ id:"X.AUTH-05", section:"sec.auth", order:50, cats:ALL_CATS,
+  text:"The specific conditions attached to the authorisation are being met, and any deviation is recorded and reported.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Licence conditions","Internal compliance review"], suggestSeverity:"major" },
+
+/* ---- SOURCE INVENTORY (categories holding sources) ---- */
+{ id:"X.INV-01", section:"sec.inventory", order:10, cats:SEALED,
+  text:"A source register exists, is current, and is under document control with an identified owner.",
+  ref:{ instruments:["Code of Conduct","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"A spreadsheet on one person's desktop with no revision history is not a register.",
+  evidence:["Source register","Revision log"], suggestSeverity:"major" },
+
+{ id:"X.INV-02", section:"sec.inventory", order:20, cats:SEALED,
+  text:"The register records, for every source: radionuclide, serial number, manufacturer, original activity, date of manufacture, and encapsulation or physical form.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Serial number and date of manufacture are what trace a source back to the supplier.",
+  evidence:["Source register","Source certificates"], suggestSeverity:"major" },
+
+{ id:"X.INV-03", section:"sec.inventory", order:30, cats:SEALED,
+  text:"Decay-corrected current activities are calculated and recorded by the licensee.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Cross-check against the decay-corrected column in the inventory table above.",
+  evidence:["Source register","Licensee calculation"], suggestSeverity:"minor" },
+
+{ id:"X.INV-04", section:"sec.inventory", order:40, cats:SEALED,
+  text:"Physical verification of source presence is carried out at documented intervals, and the most recent is within the required period.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  evidence:["Verification log"], suggestSeverity:"major" },
+
+{ id:"X.INV-05", section:"sec.inventory", order:50, cats:SEALED,
+  text:"The register reconciles exactly with the physical inventory observed and with the national register.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Recorded but not found, or found but not recorded, is reported to the regulator as a potential loss.",
+  evidence:["Source register","National register extract","Physical count"], suggestSeverity:"critical" },
+
+{ id:"X.INV-06", section:"sec.inventory", order:60, cats:["gammaknife","brachy","bloodirr","labsources"],
+  text:"The IAEA source category has been determined from current activity and recorded, and the security level applied corresponds to it.",
+  ref:{ instruments:["IAEA RS-G-1.9","Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Categorisation determines the security regime and the transport requirements.",
+  evidence:["Categorisation record","Security plan"], suggestSeverity:"major" },
+
+/* ---- SECURITY (categories holding sources) ---- */
+{ id:"X.SEC-01", section:"sec.security", order:10, cats:SEALED,
+  text:"Rooms and stores holding sources are locked and access-controlled whenever unattended.",
+  ref:{ instruments:["Code of Conduct","IAEA NSS No. 11-G"], national:REG_INSTRUMENT },
+  guidance:"Note whether they were in fact locked on arrival.",
+  evidence:["Direct observation","Access control record"], suggestSeverity:"critical" },
+
+{ id:"X.SEC-02", section:"sec.security", order:20, cats:SEALED,
+  text:"Key or credential control is documented, with a current authorised-holder list and a procedure for recovering access on staff departure.",
+  ref:{ instruments:["Code of Conduct","IAEA NSS No. 11-G"], national:REG_INSTRUMENT },
+  guidance:"Cross-check the holder list against current staff.",
+  evidence:["Key register","Authorised holder list"], suggestSeverity:"major" },
+
+{ id:"X.SEC-03", section:"sec.security", order:30, cats:SEALED,
+  text:"Detection or surveillance appropriate to the source category is installed, functional, and monitored by a party able to respond.",
+  ref:{ instruments:["Code of Conduct","IAEA NSS No. 11-G"], national:REG_INSTRUMENT },
+  guidance:"Establish who receives the alarm and what they do.",
+  evidence:["Alarm record","CCTV","Monitoring arrangement"], suggestSeverity:"critical" },
+
+{ id:"X.SEC-04", section:"sec.security", order:40, cats:SEALED,
+  text:"Access records are maintained and periodically reviewed by a named person.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  evidence:["Access log","Review record"], suggestSeverity:"minor" },
+
+{ id:"X.SEC-05", section:"sec.security", order:50, cats:SEALED,
+  text:"Sources and source-holding equipment are secured against unauthorised removal, or a documented compensating control is in place.",
+  ref:{ instruments:["Code of Conduct","IAEA NSS No. 11-G"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Fixing arrangement"], suggestSeverity:"major" },
+
+{ id:"X.SEC-06", section:"sec.security", order:60, cats:SEALED,
+  text:"Response arrangements with hospital security and the national security authorities are documented and have been exercised.",
+  ref:{ instruments:["Code of Conduct","IAEA NSS No. 11-G"], national:REG_INSTRUMENT },
+  guidance:"Confirm responders know a radioactive source is in the building.",
+  evidence:["Response plan","Exercise record"], suggestSeverity:"major" },
+
+/* ---- LEAK TESTING (categories holding sealed sources) ---- */
+{ id:"X.LEAK-01", section:"sec.leak", order:10, cats:SEALED,
+  text:"Leak tests have been performed on every sealed source above the exemption threshold, within the interval required by the licence conditions.",
+  ref:{ instruments:["IAEA GSR Part 3","ISO 9978"], national:REG_INSTRUMENT },
+  guidance:"If the licence states no interval, that is a finding against the licence.",
+  evidence:["Leak test certificates","Source register"], suggestSeverity:"major" },
+
+{ id:"X.LEAK-02", section:"sec.leak", order:20, cats:SEALED,
+  text:"Leak tests were performed by a competent person or accredited laboratory, and the certificates were produced.",
+  ref:{ instruments:["IAEA GSR Part 3","ISO 9978"], national:REG_INSTRUMENT },
+  guidance:"Confirm the accreditation scope covers the radionuclides held.",
+  evidence:["Certificates","Accreditation scope"], suggestSeverity:"major" },
+
+{ id:"X.LEAK-03", section:"sec.leak", order:30, cats:SEALED,
+  text:"Every leak test result is below 200 Bq removable activity.",
+  ref:{ instruments:["IAEA GSR Part 3","ISO 9978"], national:REG_INSTRUMENT },
+  guidance:"At or above 200 Bq the source is treated as leaking: contain, isolate, report to the regulator without delay. Legacy sources fail most often — encapsulation degrades over decades.",
+  evidence:["Leak test certificates"],
+  measurement:{ label:"Highest removable activity across all sources tested", unit:"Bq",
+    threshold:200, comparator:"<",
+    note:"Record the highest figure, not a pass/fail. A result climbing across successive inspections is what a pass/fail alone conceals." },
+  suggestSeverity:"critical" },
+
+{ id:"X.LEAK-04", section:"sec.leak", order:60, cats:SEALED,
+  text:"A written procedure exists for immediate response to a suspected leaking source, including immediate notification to the regulator.",
+  ref:{ instruments:["Code of Conduct","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Local rules","Emergency plan"], suggestSeverity:"major" },
+
+/* ---- PERSONNEL (all categories) ---- */
+{ id:"X.PERS-01", section:"sec.personnel", order:10, cats:ALL_CATS,
+  text:"A Radiation Protection Officer is appointed in writing, with defined authority that expressly includes stop-work authority.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-49"], national:REG_INSTRUMENT },
+  evidence:["Appointment letter","Terms of reference"], suggestSeverity:"major" },
+
+{ id:"X.PERS-02", section:"sec.personnel", order:20, cats:ALL_CATS,
+  text:"All operators are trained and authorised for the practice, and training records are current including refresher training.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Check against the roster, including night and weekend cover.",
+  evidence:["Training records","Roster","Authorisation list"], suggestSeverity:"major" },
+
+{ id:"X.PERS-03", section:"sec.personnel", order:30, cats:ALL_CATS,
+  text:"Personal dosimetry is issued to all workers with potential occupational exposure, read at the required frequency, and results reviewed against dose constraints.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Dosimetry reports","Issue register","Dose review record"],
+  measurement:{ label:"Highest annual effective dose, most exposed worker (last full year)", unit:"mSv",
+    threshold:20, comparator:"<=",
+    note:"20 mSv/y averaged over 5 consecutive years, 50 mSv in any single year. Confirm the averaging period before recording non-compliance." },
+  suggestSeverity:"major" },
+
+{ id:"X.PERS-04", section:"sec.personnel", order:40, cats:ALL_CATS,
+  text:"Worker dose records are retained until the worker reaches age 75 and for at least 30 years after cessation of the work.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Ask what happens to the records when a worker leaves and when the department closes.",
+  evidence:["Retention policy","Dose record archive"], suggestSeverity:"major" },
+
+{ id:"X.PERS-05", section:"sec.personnel", order:50, cats:ALL_CATS,
+  text:"Local rules and written operating procedures are available at the point of use and are current.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Local rules at point of use","Revision record"], suggestSeverity:"minor" },
+
+{ id:"X.PERS-06", section:"sec.personnel", order:60, cats:ALL_CATS,
+  text:"Health surveillance arrangements for classified or designated workers are in place as required.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Health surveillance records","Worker classification record"], suggestSeverity:"minor" },
+
+/* ---- INSTRUMENTATION (all categories) ---- */
+{ id:"X.INST-01", section:"sec.instruments", order:10, cats:ALL_CATS,
+  text:"A suitable radiation survey instrument is available to the facility and was produced for inspection.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-49"], national:REG_INSTRUMENT },
+  guidance:"Available means accessible to the operator, not held centrally in another department.",
+  evidence:["Direct observation","Instrument register"], suggestSeverity:"major" },
+
+{ id:"X.INST-02", section:"sec.instruments", order:20, cats:ALL_CATS,
+  text:"Instrument calibration is current and the certificate was produced for inspection.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-49"], national:REG_INSTRUMENT },
+  guidance:"Check the calibration covers the energy and dose-rate range in use.",
+  evidence:["Calibration certificate","Instrument label"], suggestSeverity:"major" },
+
+{ id:"X.INST-03", section:"sec.instruments", order:30, cats:ALL_CATS,
+  text:"A response and battery check is performed before use against a check source or reference, and recorded.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"If a check source is used, confirm it is itself on the source register.",
+  evidence:["Response check log","Check source record"], suggestSeverity:"minor" },
+
+/* ---- EMERGENCY (all categories) ---- */
+{ id:"X.EMG-01", section:"sec.emergency", order:10, cats:ALL_CATS,
+  text:"A written radiological emergency plan covering this practice exists, is current, and is accessible to staff on duty.",
+  ref:{ instruments:["IAEA GSR Part 7","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Emergency plan","Revision record"], suggestSeverity:"major" },
+
+{ id:"X.EMG-03", section:"sec.emergency", order:30, cats:ALL_CATS,
+  text:"The notification chain to the regulator, hospital emergency management, and the national radiological emergency arrangements is documented, with contact details verified as current.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  guidance:"Verified means checked this year.",
+  evidence:["Notification chart","Contact verification record"], suggestSeverity:"major" },
+
+{ id:"X.EMG-05", section:"sec.emergency", order:50,
+  cats:["nucmed","linac","gammaknife","brachy","bloodirr","labsources"],
+  text:"Drills or exercises are conducted at the required frequency and recorded, and staff on duty could describe the immediate actions.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  guidance:"Ask an operator, not the RPO.",
+  evidence:["Exercise records","Staff interview"], suggestSeverity:"major" },
+
+/* ---- RECORDS (all categories) ---- */
+{ id:"X.REC-02", section:"sec.records", order:20, cats:ALL_CATS,
+  text:"Findings raised at the previous regulatory inspection have been closed out, with evidence of the corrective action taken.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"No previous inspection → N/A. Open past the due date → repeat finding, escalate severity.",
+  evidence:["Previous inspection report","Corrective action evidence"], suggestSeverity:"major" },
+
+{ id:"X.REC-03", section:"sec.records", order:30, cats:ALL_CATS,
+  text:"Maintenance and service records are retained, including any work affecting radiation safety components.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-49"], national:REG_INSTRUMENT },
+  guidance:"Service visits by an overseas engineer are frequently undocumented locally.",
+  evidence:["Service records","Engineer visit reports"], suggestSeverity:"minor" },
+
+{ id:"X.REC-04", section:"sec.records", order:40, cats:ALL_CATS,
+  text:"Records retention meets the licence conditions, and source or equipment disposition records are designated for permanent retention.",
+  ref:{ instruments:["Code of Conduct","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Retention schedule","Archive arrangement"], suggestSeverity:"major" },
+
+/* ---- CLOSURE (all categories) ---- */
+{ id:"X.CLO-01", section:"sec.closure", order:10, cats:ALL_CATS,
+  text:"All findings were communicated to the facility representative at a closing meeting before the inspector left the site.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Closing meeting record"], suggestSeverity:"major" },
+
+{ id:"X.CLO-02", section:"sec.closure", order:20, cats:ALL_CATS,
+  text:"The facility representative was given the opportunity to comment, and any comments or disagreements were recorded.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Record disagreement as disagreement. A signed report is not an agreed report.",
+  evidence:["Representative comments"], suggestSeverity:"minor" },
+
+{ id:"X.CLO-03", section:"sec.closure", order:30, cats:ALL_CATS,
+  text:"Timescales for corrective action were agreed and recorded against each non-compliant item.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Agreed action schedule"], suggestSeverity:"major" },
+
+/* =====================================================================
+   CATEGORY 4 — BLOOD IRRADIATORS (Cs-137)          BI.*
+   ===================================================================== */
+{ id:"BI.AUTH-04", section:"sec.auth", order:40, cats:["bloodirr"],
+  text:"Where the unit is disused, it has been formally declared to the regulator as a disused sealed radioactive source (DSRS).",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Disused in fact but not declared is non-compliant, not N/A.",
+  evidence:["DSRS declaration","Regulator acknowledgement"], suggestSeverity:"critical" },
+
+{ id:"BI.INV-07", section:"sec.inventory", order:35, cats:["bloodirr"],
+  text:"The decay-corrected activity of the installed source has been recorded.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  evidence:["Source register"],
+  measurement:{ label:"Decay-corrected activity of the installed source", unit:"TBq",
+    threshold:null, comparator:null,
+    note:"Typical blood irradiator holding is 1.5–5 TBq Cs-137." },
+  suggestSeverity:"minor" },
+
+{ id:"BI.SEC-07", section:"sec.security", order:70, cats:["bloodirr"],
+  text:"Where the unit is disused, security has not degraded relative to clinical service — it has not been moved to a store, basement, or other lower-controlled area.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"A disused unit awaiting removal is at its most vulnerable. Rectify any deficiency immediately.",
+  evidence:["Direct observation","Previous inspection","Relocation records"], suggestSeverity:"critical" },
+
+{ id:"BI.RP-01", section:"sec.rp", order:10, cats:["bloodirr"],
+  text:"The ambient dose rate at the accessible surface of the unit is within the applicable limit.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Include the top of the unit. Record the applicable limit in the notes.",
+  evidence:["Direct measurement","Survey record"],
+  measurement:{ label:"Highest ambient dose rate at unit surface", unit:"µSv/h",
+    threshold:null, comparator:null,
+    note:"Compare against the licence condition or manufacturer specification." },
+  suggestSeverity:"critical" },
+
+{ id:"BI.RP-02", section:"sec.rp", order:20, cats:["bloodirr"],
+  text:"The ambient dose rate at 1 m is within the applicable limit and consistent with previous survey records.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Cs-137 decays ~2.3% per year. A reading that has not fallen has risen.",
+  evidence:["Direct measurement","Previous survey records"],
+  measurement:{ label:"Ambient dose rate at 1 m", unit:"µSv/h",
+    threshold:null, comparator:null, note:"Compare with the previous inspection." },
+  suggestSeverity:"major" },
+
+{ id:"BI.RP-03", section:"sec.rp", order:30, cats:["bloodirr"],
+  text:"The source shutter or rotor mechanism operates correctly and returns fully to the shielded position, verified by measurement.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-49"], national:REG_INSTRUMENT },
+  guidance:"Verify with a meter, not the indicator lamp.",
+  evidence:["Functional test","Dose rate measurement"], suggestSeverity:"critical" },
+
+{ id:"BI.RP-04", section:"sec.rp", order:40, cats:["bloodirr"],
+  text:"Interlocks, exposure timers, and access-prevention devices are functional and tested at the required frequency, with results recorded.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-49"], national:REG_INSTRUMENT },
+  guidance:"Absence of a test regime is the finding even where the interlocks work on the day.",
+  evidence:["Interlock test record","Functional test"], suggestSeverity:"major" },
+
+{ id:"BI.RP-05", section:"sec.rp", order:50, cats:["bloodirr"],
+  text:"Radiation warning signage and area demarcation are correct, legible, and in the languages required by the regulator, and the area classification is appropriate.",
+  ref:{ instruments:["IAEA GSR Part 3","ISO 361"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Area classification record"], suggestSeverity:"minor" },
+
+{ id:"BI.RP-06", section:"sec.rp", order:60, cats:["bloodirr"],
+  text:"The sample chamber and loading mechanism show no evidence of damage, forcing, bypass, or unauthorised modification.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Taped interlocks, wedged doors, removed chamber liners.",
+  evidence:["Direct observation","Maintenance records"], suggestSeverity:"critical" },
+
+{ id:"BI.LEAK-05", section:"sec.leak", order:40, cats:["bloodirr"],
+  text:"A contamination survey of the sample chamber interior has been performed and recorded.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"The chamber interior is where a capsule failure shows first. Caesium chloride is soluble and dispersible.",
+  evidence:["Survey record","Wipe test result"],
+  measurement:{ label:"Removable contamination, sample chamber interior", unit:"Bq/cm²",
+    threshold:null, comparator:null, note:"Record the value and the detection limit of the method." },
+  suggestSeverity:"major" },
+
+{ id:"BI.INST-04", section:"sec.instruments", order:40, cats:["bloodirr"],
+  text:"The instrument is appropriate for Cs-137 gamma dose rate, and a contamination monitor is available for a suspected capsule failure.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Two instruments. A dose-rate meter will not find loose caesium contamination.",
+  evidence:["Instrument specification","Direct observation"], suggestSeverity:"major" },
+
+{ id:"BI.EMG-02", section:"sec.emergency", order:20, cats:["bloodirr"],
+  text:"The plan specifically addresses a stuck source, a damaged capsule with dispersal, fire affecting the unit, and unauthorised access or removal.",
+  ref:{ instruments:["IAEA GSR Part 7","Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"A generic hospital fire plan does not satisfy this.",
+  evidence:["Emergency plan scenarios"], suggestSeverity:"major" },
+
+{ id:"BI.EMG-04", section:"sec.emergency", order:40, cats:["bloodirr"],
+  text:"Contingency shielding, remote handling tools, and contamination control materials are on site, or a documented arrangement identifies their source and response time.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  guidance:"Record the stated response time. An overseas contractor is not a first-hours capability.",
+  evidence:["Equipment inventory","Mutual aid arrangement"], suggestSeverity:"major" },
+
+{ id:"BI.REC-01", section:"sec.records", order:10, cats:["bloodirr"],
+  text:"Original procurement documentation is retained, and the presence or absence of a manufacturer take-back or repatriation clause has been established and recorded.",
+  ref:{ instruments:["Code of Conduct — Supplementary Guidance on Import and Export"], national:REG_INSTRUMENT },
+  guidance:"If nobody can say whether a take-back clause exists, that is the finding.",
+  evidence:["Supply contract","Procurement file"], suggestSeverity:"major" },
+
+/* =====================================================================
+   CATEGORY 1 — NUCLEAR MEDICINE (unsealed sources)          NM.*
+   ===================================================================== */
+{ id:"NM.HOT-01", section:"sec.nm.hotlab", order:10, cats:["nucmed"],
+  text:"The hot laboratory and radiopharmacy are classified, demarcated, and separated from unrestricted areas, with a documented workflow from delivery to dispensing to administration.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Area classification","Room layout","Workflow procedure"], suggestSeverity:"major" },
+
+{ id:"NM.HOT-02", section:"sec.nm.hotlab", order:20, cats:["nucmed"],
+  text:"Fume hoods, isolators, or laminar flow cabinets used for radiopharmaceutical preparation are functional, and airflow is verified and recorded at the required interval.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"HEPA filters are frequently the highest-activity item in the department.",
+  evidence:["Airflow test records","Filter change records"], suggestSeverity:"major" },
+
+{ id:"NM.HOT-03", section:"sec.nm.hotlab", order:30, cats:["nucmed"],
+  text:"Working surfaces, floors and benches are impervious, continuous, and free of unsealed joints, and are in sound condition.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"Seams in vinyl flooring and damaged benchtops are where activity accumulates over years.",
+  evidence:["Direct observation"], suggestSeverity:"major" },
+
+{ id:"NM.HOT-04", section:"sec.nm.hotlab", order:40, cats:["nucmed"],
+  text:"Shielding appropriate to the radionuclides handled is in use — L-blocks, syringe and vial shields, shielded transport containers, and a shielded generator enclosure.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"F-18 and Ga-68 need tungsten, not lead of nuclear-medicine thickness. Check what is actually used for PET.",
+  evidence:["Direct observation","Shielding inventory"], suggestSeverity:"major" },
+
+{ id:"NM.HOT-05", section:"sec.nm.hotlab", order:50, cats:["nucmed"],
+  text:"The dose calibrator is subject to a documented QC programme — constancy, accuracy, linearity and geometry — and every administered activity is measured before administration.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"The dose calibrator's own reference source is a licensable sealed source. Confirm it is on the register.",
+  evidence:["Dose calibrator QC records","Reference source record"], suggestSeverity:"major" },
+
+{ id:"NM.HOT-06", section:"sec.nm.hotlab", order:60, cats:["nucmed"],
+  text:"Receipt, use and disposal of every radiopharmaceutical consignment are recorded, and the running balance reconciles.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Includes generator elutions. Unreconciled activity is either unrecorded administration or unrecorded waste.",
+  evidence:["Receipt log","Administration records","Waste log"], suggestSeverity:"major" },
+
+{ id:"NM.CON-01", section:"sec.nm.contam", order:10, cats:["nucmed"],
+  text:"Routine contamination monitoring of working surfaces, floors and equipment is performed at the documented frequency, and results are recorded with the action level applied.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Wipe test records","Survey maps"],
+  measurement:{ label:"Highest removable surface contamination recorded since the last inspection", unit:"Bq/cm²",
+    threshold:null, comparator:null,
+    note:"Compare against the facility's own action level; record which level was applied in the notes." },
+  suggestSeverity:"major" },
+
+{ id:"NM.CON-02", section:"sec.nm.contam", order:20, cats:["nucmed"],
+  text:"Personal contamination monitoring is available and used at the exit from controlled areas — hand and foot monitor or equivalent, functional and calibrated.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Calibration record"], suggestSeverity:"major" },
+
+{ id:"NM.CON-03", section:"sec.nm.contam", order:30, cats:["nucmed"],
+  text:"A spill and contamination incident register is maintained, and each entry records the radionuclide, activity, location, decontamination performed and clearance result.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Every recorded spill is a candidate contamination location for the rest of the facility's life. An empty register in a long-running department is itself a question.",
+  evidence:["Incident register","Decontamination records"], suggestSeverity:"major" },
+
+{ id:"NM.CON-04", section:"sec.nm.contam", order:40, cats:["nucmed"],
+  text:"Spill kits and decontamination materials are available, complete, in date, and located where a spill would occur.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Spill kit check record"], suggestSeverity:"minor" },
+
+{ id:"NM.CON-05", section:"sec.nm.contam", order:50, cats:["nucmed"],
+  text:"Protective clothing and equipment are provided, used, and removed at a defined step-off point, and contaminated items are managed as radioactive waste.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Local rules"], suggestSeverity:"minor" },
+
+{ id:"NM.WAS-01", section:"sec.nm.waste", order:10, cats:["nucmed"],
+  text:"Radioactive waste is segregated by half-life and physical form at the point of generation, and every container is labelled with radionuclide, activity, date and calculated release date.",
+  ref:{ instruments:["IAEA GSR Part 5"], national:REG_INSTRUMENT },
+  evidence:["Waste container labels","Segregation procedure"], suggestSeverity:"major" },
+
+{ id:"NM.WAS-02", section:"sec.nm.waste", order:20, cats:["nucmed"],
+  text:"The decay store is shielded, secured, ventilated, access-controlled, and holds a current inventory of its contents.",
+  ref:{ instruments:["IAEA GSR Part 5","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Decay store inventory"], suggestSeverity:"major" },
+
+{ id:"NM.WAS-03", section:"sec.nm.waste", order:30, cats:["nucmed"],
+  text:"Waste is held for at least 10 half-lives, and each item is monitored and the measurement documented before release — release is not made on calculation alone.",
+  ref:{ instruments:["IAEA GSR Part 5","RS-G-1.7"], national:REG_INSTRUMENT },
+  guidance:"10 half-lives reduces activity to below 0.1% of original. Measure before release regardless.",
+  evidence:["Release measurement records","Decay store log"], suggestSeverity:"critical" },
+
+{ id:"NM.WAS-04", section:"sec.nm.waste", order:40, cats:["nucmed"],
+  text:"Radiation labelling is removed or defaced before released waste enters the conventional or clinical waste stream.",
+  ref:{ instruments:["IAEA GSR Part 5"], national:REG_INSTRUMENT },
+  evidence:["Release procedure","Direct observation"], suggestSeverity:"minor" },
+
+{ id:"NM.WAS-05", section:"sec.nm.waste", order:50, cats:["nucmed"],
+  text:"Where delay or decay tanks are installed, they are functional, monitored, and effluent is sampled before discharge; discharges are within the authorised limits and are recorded.",
+  ref:{ instruments:["IAEA GSR Part 5","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Where no delay tank is installed, mark N/A and record how liquid waste is managed.",
+  evidence:["Discharge records","Sampling results","Authorised limits"], suggestSeverity:"major" },
+
+{ id:"NM.WAS-06", section:"sec.nm.waste", order:60, cats:["nucmed"],
+  text:"Long-lived residues that cannot be decay-stored are identified, segregated, and a disposition route is recorded.",
+  ref:{ instruments:["IAEA GSR Part 5"], national:REG_INSTRUMENT },
+  guidance:"Where no domestic disposal route exists, anything not decay-storable needs an identified destination.",
+  evidence:["Waste inventory","Disposition record"], suggestSeverity:"major" },
+
+{ id:"NM.PAT-01", section:"sec.nm.patient", order:10, cats:["nucmed"],
+  text:"Administered activities are justified and optimised against documented diagnostic reference levels, and any substantial deviation is recorded and investigated.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["DRL records","Administration records"], suggestSeverity:"major" },
+
+{ id:"NM.PAT-02", section:"sec.nm.patient", order:20, cats:["nucmed"],
+  text:"Pregnancy and breastfeeding status is established and recorded before administration, and written advice on interrupting breastfeeding is given where required.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Patient records","Consent/checklist forms"], suggestSeverity:"critical" },
+
+{ id:"NM.PAT-03", section:"sec.nm.patient", order:30, cats:["nucmed"],
+  text:"Therapy inpatient rooms — where I-131 or other therapy is administered — have dedicated shielded accommodation, contaminated drainage, controlled access, and a documented release criterion.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"Where no therapy is performed, mark N/A and justify.",
+  evidence:["Room specification","Release criteria","Discharge records"], suggestSeverity:"critical" },
+
+{ id:"NM.PAT-04", section:"sec.nm.patient", order:40, cats:["nucmed"],
+  text:"Written instructions are given to patients and carers on restrictions after administration, and the instruction given is recorded in the patient record.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Patient instruction sheet","Patient records"], suggestSeverity:"major" },
+
+{ id:"NM.PAT-05", section:"sec.nm.patient", order:50, cats:["nucmed"],
+  text:"Waiting, uptake and toilet facilities for administered patients are separated from public areas and are monitored for contamination.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Contamination monitoring records"], suggestSeverity:"major" },
+
+{ id:"NM.INST-04", section:"sec.instruments", order:40, cats:["nucmed"],
+  text:"A contamination monitor suitable for the radionuclides handled is available in addition to the dose-rate instrument, and is calibrated.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"A GM tube will miss low-energy and low-activity contamination. Confirm the detector suits I-125 and F-18 if those are handled.",
+  evidence:["Instrument specification","Calibration certificate"], suggestSeverity:"major" },
+
+{ id:"NM.EMG-02", section:"sec.emergency", order:20, cats:["nucmed"],
+  text:"The plan specifically addresses a major spill, loss of containment in the radiopharmacy, a contaminated patient incident, and fire in a controlled area.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  evidence:["Emergency plan scenarios"], suggestSeverity:"major" },
+
+/* =====================================================================
+   CATEGORY 2A — LINEAR ACCELERATORS          LA.*
+   No radioactive material. When the power is off it produces no
+   radiation. Above ~10 MV photon energy it produces photoneutrons.
+   ===================================================================== */
+{ id:"LA.BNK-01", section:"sec.la.bunker", order:10, cats:["linac"],
+  text:"The bunker was built to an approved shielding design, and the shielding design report is retained and matches the machine and workload actually in use.",
+  ref:{ instruments:["IAEA GSR Part 3","IAEA SRS No. 47"], national:REG_INSTRUMENT },
+  guidance:"Check the assumed workload and energy against current practice. A design for 6 MV does not cover a machine now running at 15 MV.",
+  evidence:["Shielding design report","Machine specification"], suggestSeverity:"critical" },
+
+{ id:"LA.BNK-02", section:"sec.la.bunker", order:20, cats:["linac"],
+  text:"A radiation survey of the bunker has been performed since installation or since any change of energy or workload, and dose rates at all barriers are within design limits.",
+  ref:{ instruments:["IAEA GSR Part 3","IAEA SRS No. 47"], national:REG_INSTRUMENT },
+  evidence:["Shielding verification survey","Dose rate maps"],
+  measurement:{ label:"Highest instantaneous dose rate at any occupied point outside the bunker", unit:"µSv/h",
+    threshold:null, comparator:null,
+    note:"Record the value and the point measured. Compare against the design constraint stated in the shielding report." },
+  suggestSeverity:"critical" },
+
+{ id:"LA.BNK-03", section:"sec.la.bunker", order:30, cats:["linac"],
+  text:"The maze, door, and all penetrations — ducts, conduits, cable trays — are intact and unmodified since the shielding verification survey.",
+  ref:{ instruments:["IAEA SRS No. 47"], national:REG_INSTRUMENT },
+  guidance:"New cable penetrations drilled by other trades are a recurring finding.",
+  evidence:["Direct observation","Modification records"], suggestSeverity:"major" },
+
+{ id:"LA.BNK-04", section:"sec.la.bunker", order:40, cats:["linac"],
+  text:"Door interlocks prevent beam-on with the door open and terminate the beam if the door is opened during treatment; tested and recorded at the required frequency.",
+  ref:{ instruments:["IAEA GSR Part 3","IEC 60601-2-1"], national:REG_INSTRUMENT },
+  evidence:["Interlock test records","Functional test"], suggestSeverity:"critical" },
+
+{ id:"LA.BNK-05", section:"sec.la.bunker", order:50, cats:["linac"],
+  text:"Last-person-out search and emergency-off arrangements are installed, functional, and understood by operators — search buttons, audible warning, and accessible emergency stops inside the room.",
+  ref:{ instruments:["IAEA GSR Part 3","IEC 60601-2-1"], national:REG_INSTRUMENT },
+  guidance:"Ask an operator to describe the search sequence.",
+  evidence:["Functional test","Staff interview"], suggestSeverity:"critical" },
+
+{ id:"LA.BNK-06", section:"sec.la.bunker", order:60, cats:["linac"],
+  text:"Warning lights, beam-on indicators, closed-circuit patient viewing and two-way audio are functional, and treatment does not proceed without patient observation.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Functional test"], suggestSeverity:"major" },
+
+{ id:"LA.MCH-01", section:"sec.la.machine", order:10, cats:["linac"],
+  text:"The maximum photon energy the machine is operated at is recorded, and the licensee has determined whether photoneutron production and activation are relevant.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"Above approximately 10 MV, photoneutrons activate the machine head and, to a lesser degree, the bunker. Below that it is negligible. This determination governs neutron shielding, staff entry delay and eventual disposal.",
+  evidence:["Machine specification","Treatment technique records"],
+  measurement:{ label:"Maximum photon energy in clinical use", unit:"MV",
+    threshold:null, comparator:null,
+    note:"Record the highest energy actually used clinically, not the machine's rated maximum." },
+  suggestSeverity:"major" },
+
+{ id:"LA.MCH-02", section:"sec.la.machine", order:20, cats:["linac"],
+  text:"Where the machine operates above 10 MV, an entry delay or survey practice is applied before staff approach the head after high-output sessions, and neutron shielding of the door and maze is confirmed by the shielding design.",
+  ref:{ instruments:["IAEA GSR Part 3","IAEA SRS No. 47"], national:REG_INSTRUMENT },
+  guidance:"Short-lived activation products dominate the first minutes. Mark N/A where the machine never exceeds 10 MV and LA.MCH-01 records that.",
+  evidence:["Local rules","Shielding design report"], suggestSeverity:"major" },
+
+{ id:"LA.MCH-03", section:"sec.la.machine", order:30, cats:["linac"],
+  text:"Beam interruption and termination systems, dose monitoring channels, and the independent dose monitor are functional and tested at the required frequency.",
+  ref:{ instruments:["IEC 60601-2-1","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["QA records","Functional test"], suggestSeverity:"critical" },
+
+{ id:"LA.MCH-04", section:"sec.la.machine", order:40, cats:["linac"],
+  text:"High-voltage systems, modulator cabinets and waveguide are secured against unauthorised access, and electrical isolation and lock-out procedures are documented for service work.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Modulator capacitor banks store lethal charge independently of the radiation hazard.",
+  evidence:["Direct observation","Lock-out procedure"], suggestSeverity:"major" },
+
+{ id:"LA.MCH-05", section:"sec.la.machine", order:50, cats:["linac"],
+  text:"Any imaging system integrated with the treatment unit — kV imaging, CBCT, portal imaging — is included in the QA programme and its dose contribution is recorded.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Imaging QA records","Dose records"], suggestSeverity:"minor" },
+
+{ id:"LA.MCH-06", section:"sec.la.machine", order:60, cats:["linac"],
+  text:"Where the machine head contains depleted uranium shielding, this is documented and the DU is recorded as material requiring controlled disposition.",
+  ref:{ instruments:["IAEA GSR Part 3","Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"DU is present in the head of certain older models and is both radioactive and chemically toxic. If nobody knows either way, that is the finding.",
+  evidence:["Machine documentation","Manufacturer confirmation"], suggestSeverity:"major" },
+
+{ id:"LA.QA-01", section:"sec.la.qa", order:10, cats:["linac"],
+  text:"A qualified medical physicist is appointed with defined responsibility for the radiotherapy physics programme.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"For a linac the qualified medical physicist is the technically responsible person, not a general RPO.",
+  evidence:["Appointment letter","Qualifications"], suggestSeverity:"critical" },
+
+{ id:"LA.QA-02", section:"sec.la.qa", order:20, cats:["linac"],
+  text:"Beam output calibration is traceable to a standards laboratory, performed at the required interval, and the most recent calibration is in date.",
+  ref:{ instruments:["IAEA TRS-398","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Calibration records","Traceability certificates"],
+  measurement:{ label:"Deviation of measured output from reference at last output check", unit:"%",
+    threshold:2, comparator:"<=",
+    note:"Indicative tolerance. Confirm against the facility's own accepted tolerance before recording non-compliance." },
+  suggestSeverity:"critical" },
+
+{ id:"LA.QA-03", section:"sec.la.qa", order:30, cats:["linac"],
+  text:"A written QA programme defines daily, weekly, monthly and annual tests with tolerances and action levels, and the records show it is being followed.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["QA programme","QA record sheets"], suggestSeverity:"major" },
+
+{ id:"LA.QA-04", section:"sec.la.qa", order:40, cats:["linac"],
+  text:"Patient-specific quality control is performed for modulated treatments before first delivery, and the results are recorded.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Patient QA records"], suggestSeverity:"major" },
+
+{ id:"LA.QA-05", section:"sec.la.qa", order:50, cats:["linac"],
+  text:"A procedure exists for investigating and reporting unintended or accidental medical exposure, and any event since the last inspection has been reported to the regulator as required.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"Ask specifically whether any incident occurred, then check it against the register.",
+  evidence:["Incident procedure","Incident register","Regulatory notifications"], suggestSeverity:"critical" },
+
+{ id:"LA.QA-06", section:"sec.la.qa", order:60, cats:["linac"],
+  text:"The treatment planning system and its beam data are commissioned, subject to periodic verification, and version-controlled.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Commissioning report","TPS QA records"], suggestSeverity:"major" },
+
+/* =====================================================================
+   CATEGORY 2B — GAMMA KNIFE / Co-60 TELETHERAPY          GK.*
+   192 or 201 sealed Co-60 sources; Category 1 in aggregate.
+   ===================================================================== */
+{ id:"GK.INV-07", section:"sec.inventory", order:35, cats:["gammaknife"],
+  text:"The number of sources, their individual and total decay-corrected activity, and the date of the last source reload are recorded.",
+  ref:{ instruments:["Code of Conduct","IAEA RS-G-1.9"], national:REG_INSTRUMENT },
+  guidance:"Typical initial total is ~200–350 TBq. The count must reconcile exactly.",
+  evidence:["Source register","Reload documentation"],
+  measurement:{ label:"Total decay-corrected activity of the source array", unit:"TBq",
+    threshold:null, comparator:null,
+    note:"Co-60 half-life 5.27 y — activity halves roughly every five years, which is why treatment times lengthen." },
+  suggestSeverity:"major" },
+
+{ id:"GK.UNT-01", section:"sec.gk.unit", order:10, cats:["gammaknife"],
+  text:"The ambient dose rate around the unit with the shielding doors closed is within the applicable limit and consistent with previous surveys.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Direct measurement","Survey records"],
+  measurement:{ label:"Highest ambient dose rate at 1 m, shielding closed", unit:"µSv/h",
+    threshold:null, comparator:null, note:"Compare with the previous inspection, allowing for Co-60 decay." },
+  suggestSeverity:"critical" },
+
+{ id:"GK.UNT-02", section:"sec.gk.unit", order:20, cats:["gammaknife"],
+  text:"The shielding door and source-positioning mechanism operate correctly and return fully to the shielded position, verified by measurement.",
+  ref:{ instruments:["IAEA GSR Part 3","IEC 60601-2-11"], national:REG_INSTRUMENT },
+  guidance:"Verify with a meter, not the console indicator.",
+  evidence:["Functional test","Dose rate measurement"], suggestSeverity:"critical" },
+
+{ id:"GK.UNT-03", section:"sec.gk.unit", order:30, cats:["gammaknife"],
+  text:"Emergency manual withdrawal of the patient and manual closure of the shielding are possible, the tools are present at the unit, and staff have been trained and drilled in their use.",
+  ref:{ instruments:["IAEA GSR Part 7","IEC 60601-2-11"], national:REG_INSTRUMENT },
+  guidance:"This is the response to a stuck source. Confirm the tools are physically present, not merely specified.",
+  evidence:["Direct observation","Training records","Drill records"], suggestSeverity:"critical" },
+
+{ id:"GK.UNT-04", section:"sec.gk.unit", order:40, cats:["gammaknife"],
+  text:"Room interlocks, last-person-out search, beam-on indication, and patient viewing and audio are functional and tested at the required frequency.",
+  ref:{ instruments:["IAEA GSR Part 3","IEC 60601-2-11"], national:REG_INSTRUMENT },
+  evidence:["Interlock test records","Functional test"], suggestSeverity:"critical" },
+
+{ id:"GK.UNT-05", section:"sec.gk.unit", order:50, cats:["gammaknife"],
+  text:"An independent radiation monitor is installed in the treatment room, is functional, and its reading is visible to the operator at the console.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"This is the instrument that reveals a source that has not returned to shielded.",
+  evidence:["Direct observation","Functional test"], suggestSeverity:"critical" },
+
+{ id:"GK.UNT-06", section:"sec.gk.unit", order:60, cats:["gammaknife"],
+  text:"Output calibration and timer accuracy are verified at the required interval by a qualified medical physicist, with decay correction applied and documented.",
+  ref:{ instruments:["IAEA TRS-398","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Calibration records","Decay tables"], suggestSeverity:"critical" },
+
+{ id:"GK.UNT-07", section:"sec.gk.unit", order:70, cats:["gammaknife"],
+  text:"Where the unit contains depleted uranium shielding, this is documented and recorded as material requiring controlled disposition.",
+  ref:{ instruments:["Code of Conduct","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"DU shielding is present in many teletherapy heads and Gamma Knife shielding assemblies. It cannot enter the local scrap stream.",
+  evidence:["Unit documentation","Manufacturer confirmation"], suggestSeverity:"major" },
+
+{ id:"GK.EMG-02", section:"sec.emergency", order:20, cats:["gammaknife"],
+  text:"The plan specifically addresses a stuck source or source assembly, a patient trapped in the unit, fire in the treatment room, and loss of power during treatment.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  guidance:"A stuck-source event with a patient in the unit is the scenario that defines this category.",
+  evidence:["Emergency plan scenarios","Drill records"], suggestSeverity:"critical" },
+
+{ id:"GK.REC-01", section:"sec.records", order:10, cats:["gammaknife"],
+  text:"Procurement and source-supply documentation is retained, including any manufacturer reload or take-back arrangement.",
+  ref:{ instruments:["Code of Conduct — Supplementary Guidance on Import and Export"], national:REG_INSTRUMENT },
+  guidance:"The manufacturer operates a source reload and return service. Whether the facility is inside that arrangement determines what happens at end of life.",
+  evidence:["Supply contract","Reload records"], suggestSeverity:"major" },
+
+/* =====================================================================
+   CATEGORY 3 — BRACHYTHERAPY (HDR / LDR)          BT.*
+   ===================================================================== */
+{ id:"BT.INV-07", section:"sec.inventory", order:35, cats:["brachy"],
+  text:"The currently installed HDR source is identified by serial number, activity and installation date, and the source exchange schedule is documented.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Ir-192 half-life 73.8 days means exchange roughly every 3–4 months. A source past its exchange date is both a clinical and a regulatory question.",
+  evidence:["Source register","Exchange records"],
+  measurement:{ label:"Decay-corrected activity of the installed HDR source", unit:"GBq",
+    threshold:null, comparator:null, note:"Typically ~370 GBq (10 Ci) at installation for Ir-192." },
+  suggestSeverity:"major" },
+
+{ id:"BT.HDR-01", section:"sec.bt.hdr", order:10, cats:["brachy"],
+  text:"The afterloader source position, timer accuracy and source strength are verified by a qualified medical physicist at the required interval, with decay correction documented.",
+  ref:{ instruments:["IAEA TRS-398","IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["QA records","Calibration certificates"], suggestSeverity:"critical" },
+
+{ id:"BT.HDR-02", section:"sec.bt.hdr", order:20, cats:["brachy"],
+  text:"Emergency source retraction operates correctly — automatic retraction on interruption, and manual retraction using the emergency crank — and is tested and recorded.",
+  ref:{ instruments:["IAEA GSR Part 3","IEC 60601-2-17"], national:REG_INSTRUMENT },
+  evidence:["Functional test records"], suggestSeverity:"critical" },
+
+{ id:"BT.HDR-03", section:"sec.bt.hdr", order:30, cats:["brachy"],
+  text:"An emergency container and long-handled tools are present in the treatment room, and staff have been trained and drilled in placing a detached source into the container.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  guidance:"A source detached inside a patient is the defining emergency of this category. Confirm the container is in the room, not in a store.",
+  evidence:["Direct observation","Training records","Drill records"], suggestSeverity:"critical" },
+
+{ id:"BT.HDR-04", section:"sec.bt.hdr", order:40, cats:["brachy"],
+  text:"An independent radiation monitor is installed in the treatment room, is functional, and is visible to staff before they re-enter after treatment.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"This is the instrument that reveals an unretracted source before someone walks in.",
+  evidence:["Direct observation","Functional test"], suggestSeverity:"critical" },
+
+{ id:"BT.HDR-05", section:"sec.bt.hdr", order:50, cats:["brachy"],
+  text:"Room interlocks, warning indication, patient viewing and two-way audio are functional and tested at the required frequency.",
+  ref:{ instruments:["IAEA GSR Part 3","IEC 60601-2-17"], national:REG_INSTRUMENT },
+  evidence:["Interlock test records","Functional test"], suggestSeverity:"critical" },
+
+{ id:"BT.HDR-06", section:"sec.bt.hdr", order:60, cats:["brachy"],
+  text:"Applicators, transfer tubes and catheters are inspected for damage and kinking before each use, and a defective-item removal procedure is in place.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Inspection records","Applicator inventory"], suggestSeverity:"major" },
+
+{ id:"BT.HDR-07", section:"sec.bt.hdr", order:70, cats:["brachy"],
+  text:"A survey of the patient and the treatment room is performed after every treatment to confirm the source has returned to the safe.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Post-treatment survey records","Local rules"], suggestSeverity:"critical" },
+
+{ id:"BT.LDR-01", section:"sec.bt.ldr", order:10, cats:["brachy"],
+  text:"Every legacy LDR source ever held — tubes, needles, wires and seeds — is accounted for against the register, and any unreconciled entry has been investigated and reported.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Search the brachytherapy safe, the operating theatre, ward source safes, the physics laboratory, and anything inherited from a predecessor department. Where no LDR programme ever existed, mark N/A and record how that was established.",
+  evidence:["Source register","Physical search record"], suggestSeverity:"critical" },
+
+{ id:"BT.LDR-02", section:"sec.bt.ldr", order:20, cats:["brachy"],
+  text:"The presence or absence of Ra-226 in any form has been positively established and documented.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"1600 year half-life, never decay-storable, and produces radon if the capsule fails. Radium needles have been found decades after programme closure in hospital safes in many countries. \"We do not think we have any\" is not an answer.",
+  evidence:["Search record","Historical records","Staff interview"], suggestSeverity:"critical" },
+
+{ id:"BT.LDR-03", section:"sec.bt.ldr", order:30, cats:["brachy"],
+  text:"Source handling is by long-handled tools and remote handling behind a mobile shield; no procedure requires direct manual handling of a source.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Local rules","Direct observation"], suggestSeverity:"critical" },
+
+{ id:"BT.LDR-04", section:"sec.bt.ldr", order:40, cats:["brachy"],
+  text:"The source safe is shielded, secured, and its interior has been surveyed for a lost or leaking source.",
+  ref:{ instruments:["IAEA GSR Part 3","Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"The safe interior is where a lost seed will be found.",
+  evidence:["Survey record","Direct observation"], suggestSeverity:"major" },
+
+{ id:"BT.LDR-05", section:"sec.bt.ldr", order:50, cats:["brachy"],
+  text:"Where seeds are implanted permanently, patient release criteria and written instructions are documented, and a procedure exists for a seed lost from a patient.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Release criteria","Patient instructions","Lost seed procedure"], suggestSeverity:"major" },
+
+{ id:"BT.LDR-06", section:"sec.bt.ldr", order:60, cats:["brachy"],
+  text:"Sources held for decay-in-storage are labelled with radionuclide, activity, date and calculated release date, and are monitored before release.",
+  ref:{ instruments:["IAEA GSR Part 5","RS-G-1.7"], national:REG_INSTRUMENT },
+  guidance:"Viable for I-125 and Ir-192. Never for Ra-226.",
+  evidence:["Decay store inventory","Release measurements"], suggestSeverity:"major" },
+
+{ id:"BT.EMG-02", section:"sec.emergency", order:20, cats:["brachy"],
+  text:"The plan specifically addresses a source that fails to retract, a source detached inside a patient, a source lost from the safe, and a damaged or leaking source.",
+  ref:{ instruments:["IAEA GSR Part 7"], national:REG_INSTRUMENT },
+  evidence:["Emergency plan scenarios","Drill records"], suggestSeverity:"critical" },
+
+{ id:"BT.REC-01", section:"sec.records", order:10, cats:["brachy"],
+  text:"The source exchange contract is retained, and the arrangement for returning each spent source to the manufacturer is documented.",
+  ref:{ instruments:["Code of Conduct — Supplementary Guidance on Import and Export"], national:REG_INSTRUMENT },
+  guidance:"The routine exchange cycle is the established return route for the spent source. Confirm spent sources actually leave under it.",
+  evidence:["Exchange contract","Return documentation"], suggestSeverity:"major" },
+
+/* =====================================================================
+   CATEGORY 5 — DIAGNOSTIC RADIOLOGY AND IMAGING          DX.*
+   Machine-produced radiation only. No radioactive material, no
+   activation at diagnostic energies, no residual hazard when off.
+   ===================================================================== */
+{ id:"DX.SRC-01", section:"sec.dx.verify", order:10, cats:["diagnostic"],
+  text:"No sealed calibration, reference, QA or legacy source is present in or supplied with any equipment in this facility.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Check specifically for QA test sources and, in legacy bone densitometry (DXA), a Gd-153 sealed source — older DXA systems used a radionuclide source rather than an X-ray tube. Answer non-compliant if any source is found: the source inventory table opens above and the source is recorded on this inspection rather than deferred.",
+  evidence:["Equipment specifications","Physical inspection","Survey with instrument"], suggestSeverity:"critical" },
+
+{ id:"DX.SRC-02", section:"sec.dx.verify", order:20, cats:["diagnostic"],
+  text:"A confirmatory survey with the equipment de-energised recorded no ambient dose rate above background, and the background reading was recorded for comparison.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"Takes minutes, and it is the documentary evidence that no source is present.",
+  evidence:["Survey record"],
+  measurement:{ label:"Ambient dose rate at the equipment, de-energised", unit:"µSv/h",
+    threshold:null, comparator:null,
+    note:"Record the reading and the background in the notes. A reading indistinguishable from background is the expected result." },
+  suggestSeverity:"major" },
+
+{ id:"DX.SRC-03", section:"sec.dx.verify", order:30, cats:["diagnostic"],
+  text:"The negative finding is documented in writing and retained as the basis for treating this facility under the simplified pathway.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Written verification record"], suggestSeverity:"minor" },
+
+{ id:"DX.EQP-01", section:"sec.dx.equip", order:10, cats:["diagnostic"],
+  text:"A complete equipment register is maintained recording type, manufacturer, model, serial number, registration reference, location and operational status for every unit.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"Include mobile and dental units. Mobiles move between departments and are the ones missing from the register.",
+  evidence:["Equipment register","Physical count"], suggestSeverity:"major" },
+
+{ id:"DX.EQP-02", section:"sec.dx.equip", order:20, cats:["diagnostic"],
+  text:"The register reconciles exactly with the equipment physically present and with the national register.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"An inaccurate register is how equipment becomes untracked — and untracked X-ray equipment, unlike an untracked source, produces no signal to reveal itself.",
+  evidence:["Equipment register","National register extract"], suggestSeverity:"critical" },
+
+{ id:"DX.EQP-03", section:"sec.dx.equip", order:30, cats:["diagnostic"],
+  text:"Equipment removed from service since the last inspection has been deregistered with the regulator, and the disposition of each unit is recorded.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Deregistration confirmations","Disposition records"], suggestSeverity:"major" },
+
+{ id:"DX.EQP-04", section:"sec.dx.equip", order:40, cats:["diagnostic"],
+  text:"Where equipment has been sold, transferred, exported or donated, the receiving party's authorisation to operate it was confirmed before release, and the full technical documentation was transferred with it.",
+  ref:{ instruments:["IAEA GSR Part 3","Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"This is the only step in the category with real downstream safety significance. Donating obsolete imaging equipment to an institution without the capacity to use it safely exports the problem rather than solving it.",
+  evidence:["Transfer records","Receiving party authorisation","Handover documentation"], suggestSeverity:"major" },
+
+{ id:"DX.EQP-05", section:"sec.dx.equip", order:50, cats:["diagnostic"],
+  text:"Equipment out of service but still on site is clearly labelled as such, isolated from power, and cannot be inadvertently energised.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","Isolation record"], suggestSeverity:"minor" },
+
+{ id:"DX.SHD-01", section:"sec.dx.shield", order:10, cats:["diagnostic"],
+  text:"Room shielding was designed and verified for the equipment and workload in use, and the shielding report is retained.",
+  ref:{ instruments:["IAEA GSR Part 3","IAEA SRS No. 47"], national:REG_INSTRUMENT },
+  evidence:["Shielding design report","Verification survey"], suggestSeverity:"critical" },
+
+{ id:"DX.SHD-02", section:"sec.dx.shield", order:20, cats:["diagnostic"],
+  text:"Dose rates in adjacent occupied areas, at the control position and at the door are within the design constraints.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Survey records","Direct measurement"],
+  measurement:{ label:"Highest dose rate at any occupied point outside the room", unit:"µSv/h",
+    threshold:null, comparator:null, note:"Record the value and the point measured." },
+  suggestSeverity:"critical" },
+
+{ id:"DX.SHD-03", section:"sec.dx.shield", order:30, cats:["diagnostic"],
+  text:"Lead shielding in walls, doors and viewing windows is recorded in the building records so a future contractor is not exposed to it unknowingly during renovation or demolition.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Building records","Shielding drawings"], suggestSeverity:"minor" },
+
+{ id:"DX.SHD-04", section:"sec.dx.shield", order:40, cats:["diagnostic"],
+  text:"Personal protective equipment — aprons, thyroid collars, gonad shields — is available in sufficient quantity, correctly stored on hangers, and not folded or creased.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Direct observation","PPE inventory"], suggestSeverity:"major" },
+
+{ id:"DX.SHD-05", section:"sec.dx.shield", order:50, cats:["diagnostic"],
+  text:"Protective aprons and collars are inspected radiographically or fluoroscopically at the required interval for cracks and defects, and defective items are withdrawn.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  guidance:"An apron with a crack across the thyroid or gonad region gives its wearer false confidence. Ask for the last inspection record, not the aprons.",
+  evidence:["Apron integrity test records","Withdrawal records"], suggestSeverity:"major" },
+
+{ id:"DX.SHD-06", section:"sec.dx.shield", order:60, cats:["diagnostic"],
+  text:"Warning signs, illuminated warning indicators and controlled area demarcation are correct, legible, and in the languages required by the regulator.",
+  ref:{ instruments:["IAEA GSR Part 3","ISO 361"], national:REG_INSTRUMENT },
+  evidence:["Direct observation"], suggestSeverity:"minor" },
+
+{ id:"DX.QA-01", section:"sec.dx.qa", order:10, cats:["diagnostic"],
+  text:"Acceptance testing was performed before clinical use of each unit, and the report is retained.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Acceptance test reports"], suggestSeverity:"major" },
+
+{ id:"DX.QA-02", section:"sec.dx.qa", order:20, cats:["diagnostic"],
+  text:"A written QA programme defines periodic performance tests with tolerances, and the records show it is being followed for every unit including mobiles and dental.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["QA programme","QA records"], suggestSeverity:"major" },
+
+{ id:"DX.QA-03", section:"sec.dx.qa", order:30, cats:["diagnostic"],
+  text:"Diagnostic reference levels are established for the common examinations, patient doses are compared against them, and substantial or persistent exceedance is investigated.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["DRL records","Patient dose audit"], suggestSeverity:"major" },
+
+{ id:"DX.QA-04", section:"sec.dx.qa", order:40, cats:["diagnostic"],
+  text:"Every examination is justified by a referral criterion and authorised by a qualified practitioner, and the justification is recorded.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Referral criteria","Patient records"], suggestSeverity:"major" },
+
+{ id:"DX.QA-05", section:"sec.dx.qa", order:50, cats:["diagnostic"],
+  text:"Pregnancy status is established and recorded before examinations involving the abdomen or pelvis, and a written procedure covers the pregnant patient.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Patient records","Procedure","Signage"], suggestSeverity:"critical" },
+
+{ id:"DX.QA-06", section:"sec.dx.qa", order:60, cats:["diagnostic"],
+  text:"A procedure exists for investigating and reporting unintended or accidental medical exposure, and any event since the last inspection has been reported to the regulator as required.",
+  ref:{ instruments:["IAEA GSR Part 3","SSG-46"], national:REG_INSTRUMENT },
+  evidence:["Incident procedure","Incident register","Regulatory notifications"], suggestSeverity:"major" },
+
+/* =====================================================================
+   CATEGORY 6 — LABORATORY, CALIBRATION AND ANCILLARY SOURCES     LS.*
+   Individually low-activity. Collectively the largest source of
+   orphaned sources in the healthcare sector.
+   ===================================================================== */
+{ id:"LS.HNT-01", section:"sec.ls.hunt", order:10, cats:["labsources"],
+  text:"A records review has been completed covering the source register, procurement records, national import records, equipment purchase files, service contracts and prior inspection reports.",
+  ref:{ instruments:["Code of Conduct","IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  evidence:["Search methodology record","Records reviewed list"], suggestSeverity:"major" },
+
+{ id:"LS.HNT-02", section:"sec.ls.hunt", order:20, cats:["labsources"],
+  text:"A physical room-by-room search has been carried out covering the hot lab, physics and dosimetry laboratory, radiotherapy QA store, clinical laboratories, research and teaching laboratories, biomedical engineering workshop and its stores, and all basement and decommissioned-equipment holding areas.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Any safe, cupboard or container with a trefoil on it — and any without one.",
+  evidence:["Search record","Areas covered list"], suggestSeverity:"critical" },
+
+{ id:"LS.HNT-03", section:"sec.ls.hunt", order:30, cats:["labsources"],
+  text:"The search was carried out with a sensitive survey instrument appropriate to low-activity and low-energy sources, not a GM tube alone.",
+  ref:{ instruments:["IAEA GSR Part 3"], national:REG_INSTRUMENT },
+  guidance:"A GM tube will miss low-activity and low-energy sources. A scintillation detector routinely finds sources no record mentions.",
+  evidence:["Instrument used","Search record"], suggestSeverity:"major" },
+
+{ id:"LS.HNT-04", section:"sec.ls.hunt", order:40, cats:["labsources"],
+  text:"Long-serving staff — biomedical engineers, senior technologists, laboratory managers — have been interviewed and the outcome recorded.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"They hold the institutional memory that the records do not.",
+  evidence:["Interview record"], suggestSeverity:"minor" },
+
+{ id:"LS.HNT-05", section:"sec.ls.hunt", order:50, cats:["labsources"],
+  text:"Fire safety records have been checked for ionisation-chamber smoke detectors, and the exit sign inventory checked for tritium signs.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Am-241 smoke detectors are ~30 kBq each: individually exempt in most regimes but collectively above exemption in bulk. Tritium exit signs run to hundreds of GBq. Neither is normally on the source register.",
+  evidence:["Fire safety records","Exit sign inventory"], suggestSeverity:"major" },
+
+{ id:"LS.HNT-06", section:"sec.ls.hunt", order:60, cats:["labsources"],
+  text:"The search methodology and its findings are documented, including areas searched with a nil result.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"The negative record is what allows a future auditor to conclude the search was complete.",
+  evidence:["Search report"], suggestSeverity:"major" },
+
+{ id:"LS.HNT-07", section:"sec.ls.hunt", order:70, cats:["labsources"],
+  text:"Any source found but not recorded, or recorded but not found, has been investigated as a potential loss and reported to the regulator.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  evidence:["Investigation record","Regulatory notification"], suggestSeverity:"critical" },
+
+{ id:"LS.EQP-01", section:"sec.ls.equip", order:10, cats:["labsources"],
+  text:"Sources embedded in equipment are registered individually, not as accessories to the equipment.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Being treated as an accessory is the structural reason this category is the largest source of orphaned sources worldwide.",
+  evidence:["Source register","Equipment register"], suggestSeverity:"critical" },
+
+{ id:"LS.EQP-02", section:"sec.ls.equip", order:20, cats:["labsources"],
+  text:"Gas chromatographs with Ni-63 electron capture detectors are identified and registered.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Typically 370–555 MBq, 101 year half-life. Never decay-storable.",
+  evidence:["Equipment list","Source register"], suggestSeverity:"major" },
+
+{ id:"LS.EQP-03", section:"sec.ls.equip", order:30, cats:["labsources"],
+  text:"Dose calibrators, well and gamma counters, liquid scintillation counters and gamma camera flood sources are identified and their internal or reference sources registered.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Cs-137, Co-57, Ba-133 and Sr-90 check sources. Small, easily misplaced, and outliving the equipment they came with.",
+  evidence:["Equipment list","Source register"], suggestSeverity:"major" },
+
+{ id:"LS.EQP-04", section:"sec.ls.equip", order:40, cats:["labsources"],
+  text:"Legacy bone densitometry (DXA) units are checked for a Gd-153 source, and any found is registered.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"1–3 GBq, 240 day half-life. Older DXA systems used a radionuclide source rather than an X-ray tube.",
+  evidence:["Equipment list","Source register"], suggestSeverity:"major" },
+
+{ id:"LS.EQP-05", section:"sec.ls.equip", order:50, cats:["labsources"],
+  text:"Static eliminators, air ionisers and any other Po-210 or Am-241 device are identified and registered.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  evidence:["Equipment list","Source register"], suggestSeverity:"minor" },
+
+{ id:"LS.EQP-06", section:"sec.ls.equip", order:60, cats:["labsources"],
+  text:"A procedure requires radiological review before any equipment is scrapped, transferred or sold, and a written clearance certificate is attached to equipment released after source removal.",
+  ref:{ instruments:["Code of Conduct","RS-G-1.7"], national:REG_INSTRUMENT },
+  guidance:"Equipment routinely scrapped without radiological review is how the source leaves with the scrap. The certificate is what protects the biomedical engineer, the scrap merchant and the next user.",
+  evidence:["Disposal procedure","Clearance certificates"], suggestSeverity:"critical" },
+
+{ id:"LS.STO-01", section:"sec.ls.store", order:10, cats:["labsources"],
+  text:"Sources not in active use are consolidated into a single secured, shielded, access-controlled store rather than held across multiple departments.",
+  ref:{ instruments:["Code of Conduct","IAEA GSR Part 5"], national:REG_INSTRUMENT },
+  guidance:"Consolidation is the single most cost-effective action in this category, and it is also what makes a physical inventory check possible.",
+  evidence:["Store location","Consolidated inventory"], suggestSeverity:"major" },
+
+{ id:"LS.STO-02", section:"sec.ls.store", order:20, cats:["labsources"],
+  text:"The store holds a current inventory, and its contents are physically verified against that inventory at a defined interval.",
+  ref:{ instruments:["Code of Conduct"], national:REG_INSTRUMENT },
+  evidence:["Store inventory","Verification records"], suggestSeverity:"major" },
+
+{ id:"LS.STO-03", section:"sec.ls.store", order:30, cats:["labsources"],
+  text:"Sources held for decay-in-storage are labelled with radionuclide, activity, date and calculated release date, and are segregated from long-lived holdings.",
+  ref:{ instruments:["IAEA GSR Part 5","RS-G-1.7"], national:REG_INSTRUMENT },
+  guidance:"Decay-in-storage is practicable for Co-57, Gd-153, Ir-192 and I-125. It is not for Cs-137, Am-241, Ni-63, Sr-90 or Ra-226.",
+  evidence:["Container labels","Decay store inventory"], suggestSeverity:"major" },
+
+{ id:"LS.STO-04", section:"sec.ls.store", order:40, cats:["labsources"],
+  text:"Items released from decay storage were surveyed and confirmed indistinguishable from background before release, with the measurement documented — release was not made on calculation alone.",
+  ref:{ instruments:["RS-G-1.7","IAEA GSR Part 5"], national:REG_INSTRUMENT },
+  evidence:["Release measurements","Release log"], suggestSeverity:"critical" },
+
+{ id:"LS.STO-05", section:"sec.ls.store", order:50, cats:["labsources"],
+  text:"Where a source has been determined to be below the exemption level, written approval for exemption or clearance was obtained from the regulator before disposal — exemption was not self-determined.",
+  ref:{ instruments:["RS-G-1.7","Code of Conduct"], national:REG_INSTRUMENT },
+  evidence:["Exemption approvals","Disposal records"], suggestSeverity:"critical" },
+
+{ id:"LS.STO-06", section:"sec.ls.store", order:60, cats:["labsources"],
+  text:"Radiation labelling is removed or defaced before any released item enters the conventional waste stream.",
+  ref:{ instruments:["IAEA GSR Part 5"], national:REG_INSTRUMENT },
+  evidence:["Release procedure","Direct observation"], suggestSeverity:"minor" },
+
+{ id:"LS.EMG-02", section:"sec.emergency", order:20, cats:["labsources"],
+  text:"The plan specifically addresses a lost or missing source, a damaged or leaking capsule, and discovery of an unrecorded source.",
+  ref:{ instruments:["IAEA GSR Part 7","Code of Conduct"], national:REG_INSTRUMENT },
+  guidance:"Discovery of an unrecorded source is the most likely event in this category, and staff rarely know what to do with one.",
+  evidence:["Emergency plan scenarios"], suggestSeverity:"major" },
+
+{ id:"LS.REC-01", section:"sec.records", order:10, cats:["labsources"],
+  text:"For each long-lived source held, the availability or absence of a manufacturer take-back route has been established and recorded.",
+  ref:{ instruments:["Code of Conduct — Supplementary Guidance on Import and Export"], national:REG_INSTRUMENT },
+  guidance:"Cs-137, Am-241, Ni-63 and Sr-90 outlast the staff, the equipment and the department that acquired them. The return route needs to be known while somebody still remembers where the source came from.",
+  evidence:["Procurement files","Supplier correspondence"], suggestSeverity:"major" }
+
+];
+/* ========================= END DATA BLOCK ========================= */
+
+/* ===================================================================
+   ENGINE
+=================================================================== */
+
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+
+const REF_CODE = { nucmed:"NM", linac:"LA", gammaknife:"GK", brachy:"BT",
+                   bloodirr:"BI", diagnostic:"DX", labsources:"LS" };
+
+const STATES = [
+  { k:"compliant",     short:"Compliant",     cls:"c" },
+  { k:"non_compliant", short:"Non-compliant", cls:"n" },
+  { k:"na",            short:"Not applicable",cls:"a" },
+  { k:"not_verified",  short:"Not verified",  cls:"v" }
+];
+const STATE_LABEL = { compliant:"Compliant", non_compliant:"Non-compliant",
+  na:"Not applicable", not_verified:"Not verified", out_of_scope:"Out of scope" };
+const STATE_CLS = {};
+STATES.forEach(s => STATE_CLS[s.k] = s.cls);
+
+const catById  = id => CATEGORIES.find(c => c.id === id);
+const secById  = id => SECTIONS.find(s => s.id === id);
+const itemById = id => ITEMS.find(i => i.id === id);
+
+function hex4(){ return Math.floor(Math.random()*0x10000).toString(16).toUpperCase().padStart(4,"0"); }
+function ymd(d){
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "-" + p(d.getMonth()+1) + "-" + p(d.getDate());
+}
+function nowISO(){ return new Date().toISOString(); }
+function fmtDateTime(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  if(isNaN(d)) return "";
+  const p = n => String(n).padStart(2,"0");
+  return ymd(d) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+
+/* Reference ID. Deliberately NOT prefixed with a regulator code — this
+   is generated locally by the tool and must not look regulator-issued. */
+function makeRef(catId, dateStr){
+  const compact = (dateStr || ymd(new Date())).replace(/-/g,"");
+  return "INS-" + compact + "-" + (REF_CODE[catId] || "XX") + "-" + hex4();
+}
+
+/* ---------- content selectors ---------- */
+function sectionsFor(catId){
+  return SECTIONS.filter(s => s.cats.indexOf(catId) >= 0)
+                 .slice().sort((a,b) => a.order - b.order);
+}
+function itemsForSection(secId, catId){
+  return ITEMS.filter(i => i.section === secId && i.cats.indexOf(catId) >= 0)
+              .slice().sort((a,b) => a.order - b.order);
+}
+function headerFieldsFor(catId){
+  return HEADER_FIELDS.filter(f => !f.cats || f.cats.indexOf(catId) >= 0);
+}
+
+/* ---------- record ---------- */
+function blankResponse(){
+  return { state:null, setMethod:null, severity:null, finding:"", correctiveAction:"",
+           dueDate:"", naJustification:"", nvReason:"", nvReasonOther:"", notes:"",
+           measurement:null, scoped:true, gateReason:null, updatedAt:null };
+}
+
+function newRecord(catId){
+  const today = ymd(new Date());
+  const p = n => String(n).padStart(2,"0");
+  const now = new Date();
+  const rec = {
+    schemaVersion: APP.schemaVersion,
+    build: APP.build,
+    inspectionRef: makeRef(catId, today),
+    status: "draft",
+    createdAt: nowISO(),
+    updatedAt: nowISO(),
+    categoryId: catId,
+    header: {},
+    responses: {},
+    sources: [],
+    signatures: { inspector:{ name:"", image:null, signedAt:null },
+                  representative:{ name:"", image:null, signedAt:null } }
+  };
+  headerFieldsFor(catId).forEach(f => { rec.header[f.k] = ""; });
+  rec.header.inspectionDate = today;
+  rec.header.inspectionTime = p(now.getHours()) + ":" + p(now.getMinutes());
+  sectionsFor(catId).forEach(s => itemsForSection(s.id, catId).forEach(it => {
+    rec.responses[it.id] = blankResponse();
+  }));
+  return rec;
+}
+
+/* Repair a loaded record against the current content definitions, so
+   editing the DATA BLOCK never orphans a saved inspection. */
+function reconcileRecord(rec){
+  if(!rec.responses) rec.responses = {};
+  if(!rec.signatures) rec.signatures = { inspector:{name:"",image:null,signedAt:null},
+                                         representative:{name:"",image:null,signedAt:null} };
+  if(!rec.sources) rec.sources = [];
+  const cat = rec.categoryId;
+  sectionsFor(cat).forEach(s => itemsForSection(s.id, cat).forEach(it => {
+    if(!rec.responses[it.id]) rec.responses[it.id] = blankResponse();
+    const r = rec.responses[it.id];
+    const b = blankResponse();
+    for(const k in b) if(!(k in r)) r[k] = b[k];
+  }));
+  return rec;
+}
+
+/* ---------- gating ----------
+   A section either applies or it does not. Items in a non-applying
+   section are scoped out: excluded from progress and from validation,
+   exported with a machine-readable reason. Answers already given are
+   PRESERVED, not overwritten, so re-gating never destroys work — and
+   because "out_of_scope" is never written into `state`, an item that
+   becomes applicable again returns to unanswered automatically. */
+function condText(c){
+  const f = HEADER_FIELDS.find(h => h.k === c.field);
+  const label = f ? f.k : c.field;
+  return label + " != " + c.in.join("|");
+}
+function evalGate(sec, header){
+  if(!sec.appliesWhen) return { applies:true, reason:null };
+  const g = sec.appliesWhen;
+  const test = c => c.in.indexOf(header[c.field]) >= 0;
+  if(g.any){
+    if(g.any.some(test)) return { applies:true, reason:null };
+    return { applies:false,
+      reason:"section gated: " + g.any.map(condText).join(" AND ") };
+  }
+  if(g.all){
+    const failed = g.all.filter(c => !test(c));
+    if(!failed.length) return { applies:true, reason:null };
+    return { applies:false,
+      reason:"section gated: " + failed.map(condText).join(" AND ") };
+  }
+  return { applies:true, reason:null };
+}
+
+/* Recompute scope on every header change. */
+function applyGates(rec){
+  sectionsFor(rec.categoryId).forEach(sec => {
+    const g = evalGate(sec, rec.header);
+    itemsForSection(sec.id, rec.categoryId).forEach(it => {
+      const r = rec.responses[it.id];
+      if(!r) return;
+      r.scoped = g.applies;
+      r.gateReason = g.applies ? null : g.reason;
+    });
+  });
+}
+
+/* Effective state for export/print: scoped-out and unanswered => out_of_scope */
+function effState(r){
+  if(!r) return null;
+  if(!r.scoped && !r.state) return "out_of_scope";
+  return r.state;
+}
+
+/* ---------- storage: last 100 inspections ---------- */
+const LS_KEY = "radinsp.v1";
+const MAX_KEEP = 100;
+
+function lsRead(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return [];
+    const o = JSON.parse(raw);
+    return Array.isArray(o.records) ? o.records : [];
+  }catch(e){ return []; }
+}
+function lsWrite(list){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({ v:APP.schemaVersion, records:list }));
+    return true;
+  }catch(e){ return false; }
+}
+function lsSave(rec){
+  rec.updatedAt = nowISO();
+  let list = lsRead().filter(r => r.inspectionRef !== rec.inspectionRef);
+  list.unshift(rec);
+  list.sort((a,b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  list = list.slice(0, MAX_KEEP);
+  return lsWrite(list);
+}
+function lsDelete(ref){ lsWrite(lsRead().filter(r => r.inspectionRef !== ref)); }
+
+/* ---------- decay ---------- */
+function decayCorrect(activity, nuclide, fromDate, toDate){
+  const hl = HALF_LIVES[nuclide];
+  if(!hl || !isFinite(activity) || !fromDate || !toDate) return null;
+  const a = new Date(fromDate), b = new Date(toDate);
+  if(isNaN(a) || isNaN(b)) return null;
+  const days = (b - a) / 86400000;
+  return activity * Math.pow(2, -days / hl.d);
+}
+function fmtActivity(v){
+  if(v == null || !isFinite(v)) return "";
+  if(v === 0) return "0";
+  const a = Math.abs(v);
+  if(a >= 1000 || a < 0.001) return v.toExponential(3);
+  return String(Number(v.toPrecision(4)));
+}
+
+/* ---------- measurement verdict ---------- */
+function measVerdict(def, value){
+  if(!def || def.threshold == null || value == null || !isFinite(value)) return null;
+  const t = def.threshold;
+  switch(def.comparator){
+    case "<":  return value <  t;
+    case "<=": return value <= t;
+    case ">":  return value >  t;
+    case ">=": return value >= t;
+    default:   return null;
+  }
+}
+
+/* ---------- validation ---------- */
+/* Returns { header:[], items:[], signatures:[], total } — each entry
+   { id, label, msg, target } where target is a DOM id to jump to. */
+function validate(rec){
+  const out = { header:[], items:[], signatures:[], total:0 };
+  const cat = rec.categoryId;
+
+  headerFieldsFor(cat).forEach(f => {
+    if(f.required && !String(rec.header[f.k] || "").trim()){
+      out.header.push({ id:f.k, label:"Header", msg:f.label + " is required",
+                        target:"h_" + f.k });
+    }
+  });
+
+  sectionsFor(cat).forEach(sec => {
+    itemsForSection(sec.id, cat).forEach(it => {
+      const r = rec.responses[it.id];
+      if(!r || !r.scoped) return;
+      const push = m => out.items.push({ id:it.id, label:it.id, msg:m, target:"item_" + it.id });
+
+      if(!r.state){ push("No state recorded"); return; }
+
+      if(r.state === "non_compliant"){
+        if(!r.severity) push("Non-compliant — severity not selected");
+        if(!String(r.finding).trim()) push("Non-compliant — finding description missing");
+        if(!String(r.correctiveAction).trim()) push("Non-compliant — corrective action missing");
+        if(!String(r.dueDate).trim()) push("Non-compliant — due date missing");
+      }
+      if(r.state === "na" && !String(r.naJustification).trim())
+        push("Not applicable — justification missing");
+      if(r.state === "not_verified"){
+        if(!r.nvReason) push("Not verified — reason not selected");
+        else if(r.nvReason === "other" && !String(r.nvReasonOther).trim())
+          push("Not verified — free-text reason missing for “Other”");
+      }
+      /* Measured values: required for every state except not_verified. */
+      if(it.measurement && r.state !== "not_verified"){
+        const v = r.measurement && r.measurement.value;
+        if(v === null || v === undefined || v === "" || !isFinite(Number(v)))
+          push("Measured value missing: " + it.measurement.label +
+               " (" + it.measurement.unit + ")");
+      }
+    });
+  });
+
+  ["inspector","representative"].forEach(role => {
+    const s = rec.signatures[role];
+    const nm = role === "inspector" ? "Inspector" : "Facility representative";
+    if(!String(s.name || "").trim()) out.signatures.push({ id:"signame_"+role, label:"Signature",
+      msg:nm + " name not entered", target:"signame_" + role });
+    if(!s.image) out.signatures.push({ id:"sig_"+role, label:"Signature",
+      msg:nm + " signature not captured", target:"padwrap_" + role });
+  });
+
+  out.total = out.header.length + out.items.length + out.signatures.length;
+  return out;
+}
+
+/* PDF export is hard-blocked. JSON export is always allowed so a
+   part-complete inspection can be carried between devices; the JSON
+   records status and carries the validation summary. */
+function canExportPdf(rec){ return validate(rec).total === 0; }
+
+/* ---------- progress ---------- */
+function progress(rec){
+  const cat = rec.categoryId;
+  const p = { done:0, total:0, out:0, findings:{critical:0,major:0,minor:0}, bySec:{} };
+  sectionsFor(cat).forEach(sec => {
+    const items = itemsForSection(sec.id, cat);
+    const s = { done:0, total:0, out:0, flagged:0 };
+    items.forEach(it => {
+      const r = rec.responses[it.id];
+      if(!r) return;
+      if(!r.scoped){ s.out++; p.out++; return; }
+      s.total++;
+      if(r.state){
+        s.done++;
+        if(r.state === "non_compliant"){
+          s.flagged++;
+          if(r.severity && p.findings[r.severity] !== undefined) p.findings[r.severity]++;
+        }
+      }
+    });
+    p.bySec[sec.id] = s;
+    p.done += s.done; p.total += s.total;
+  });
+  return p;
+}
+
+/* ===================================================================
+   APP STATE
+=================================================================== */
+let REC = null;
+let saveTimer = null;
+
+function touch(){
+  if(!REC) return;
+  $("#saveTxt").textContent = "saving…";
+  $("#saveDot").style.background = "#d9a406";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    const ok = lsSave(REC);
+    $("#saveTxt").textContent = ok ? "saved " + fmtDateTime(REC.updatedAt).slice(11) : "SAVE FAILED";
+    $("#saveDot").style.background = ok ? "var(--ok)" : "var(--bad)";
+    refreshValidationPanelIfOpen();
+  }, 400);
+}
+
+/* ---------- modal ---------- */
+function modal(title, bodyHTML, buttons){
+  const host = $("#modalHost");
+  const mask = document.createElement("div");
+  mask.className = "mask";
+  mask.innerHTML =
+    '<div class="modal" role="dialog" aria-modal="true">' +
+      '<div class="hd">' + esc(title) + '</div>' +
+      '<div class="bd">' + bodyHTML + '</div>' +
+      '<div class="ft"></div>' +
+    '</div>';
+  const ft = $(".ft", mask);
+  (buttons || []).forEach(b => {
+    const el = document.createElement("button");
+    el.className = "btn" + (b.pri ? " pri" : "") + (b.danger ? " danger" : "");
+    el.textContent = b.label;
+    el.onclick = () => { const keep = b.fn && b.fn(mask); if(!keep) close(); };
+    ft.appendChild(el);
+  });
+  function close(){ mask.remove(); }
+  mask.addEventListener("click", e => { if(e.target === mask && !buttons) close(); });
+  host.appendChild(mask);
+  return { el:mask, close:close };
+}
+
+/* ===================================================================
+   SCREEN 1 — category picker + saved inspections
+=================================================================== */
+function renderPicker(){
+  $("#pickLede").textContent =
+    "Select the facility category. Only that category's checklist is rendered.";
+  const list = $("#catList");
+  list.innerHTML = "";
+  CATEGORIES.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "cat";
+    b.disabled = !c.enabled;
+    b.innerHTML =
+      '<span class="code">' + esc(c.code) + '</span>' +
+      '<span class="g"><span class="nm">' + esc(c.name) +
+        (c.enabled ? "" : '<span class="pending">content pending</span>') + '</span>' +
+      '<span class="sub">' + esc(c.sub) + '</span></span>';
+    if(c.enabled) b.onclick = () => startNew(c.id);
+    list.appendChild(b);
+  });
+  renderSaved();
+}
+
+function renderSaved(){
+  const host = $("#savedList");
+  const list = lsRead();
+  if(!list.length){
+    host.innerHTML = '<p class="hint" style="margin:0">No saved inspections on this device. ' +
+      'The last ' + MAX_KEEP + ' are kept in browser storage.</p>';
+    return;
+  }
+  host.innerHTML = "";
+  list.forEach(raw => {
+    const rec = reconcileRecord(raw);
+    applyGates(rec);
+    const p = progress(rec);
+    const cat = catById(rec.categoryId);
+    const row = document.createElement("div");
+    row.className = "rsm";
+    row.innerHTML =
+      '<div class="g">' +
+        '<div class="t">' + esc(rec.header.facilityName || "Untitled inspection") + '</div>' +
+        '<div class="s"><span class="refchip" style="padding:2px 5px">' + esc(rec.inspectionRef) + '</span> · ' +
+          esc(cat ? cat.name : rec.categoryId) + ' · ' +
+          esc(rec.header.inspectionDate || "no date") + ' · ' +
+          p.done + '/' + p.total + ' items · ' + esc(rec.status) +
+        '</div>' +
+      '</div>';
+    const open = document.createElement("button");
+    open.className = "btn sm pri"; open.textContent = "Resume";
+    open.onclick = () => { REC = rec; enterForm(); };
+    const del = document.createElement("button");
+    del.className = "btn sm danger"; del.textContent = "Delete";
+    del.onclick = () => modal("Delete inspection?",
+      '<p>This permanently removes <b>' + esc(rec.inspectionRef) + '</b> from this device. ' +
+      'Export the JSON first if you need to keep it.</p>',
+      [ {label:"Cancel"},
+        {label:"Delete", danger:true, fn:() => { lsDelete(rec.inspectionRef); renderSaved(); }} ]);
+    row.appendChild(open); row.appendChild(del);
+    host.appendChild(row);
+  });
+}
+
+function startNew(catId){
+  REC = newRecord(catId);
+  applyGates(REC);
+  lsSave(REC);
+  enterForm();
+}
+
+/* Resume prompt on load */
+function bootPrompt(){
+  const list = lsRead().filter(r => r.status !== "exported");
+  if(!list.length) return;
+  const rec = reconcileRecord(list[0]);
+  applyGates(rec);
+  const p = progress(rec);
+  const cat = catById(rec.categoryId);
+  modal("Unfinished inspection found",
+    '<p style="margin-top:0">An inspection on this device has not been completed.</p>' +
+    '<div class="rsm" style="margin-bottom:0"><div class="g">' +
+      '<div class="t">' + esc(rec.header.facilityName || "Untitled inspection") + '</div>' +
+      '<div class="s">' + esc(rec.inspectionRef) + ' · ' + esc(cat ? cat.name : "") + ' · ' +
+      p.done + '/' + p.total + ' items complete · last saved ' + esc(fmtDateTime(rec.updatedAt)) +
+    '</div></div></div>',
+    [ { label:"Start new instead", fn:() => { /* stay on picker */ } },
+      { label:"Resume this inspection", pri:true, fn:() => { REC = rec; enterForm(); } } ]);
+}
+
+/* ===================================================================
+   SCREEN 2 — the form
+=================================================================== */
+function enterForm(){
+  $("#scPick").classList.add("hide");
+  $("#scForm").classList.remove("hide");
+  $("#actionbar").classList.remove("hide");
+  $("#tbProg").classList.remove("hide");
+  const cat = catById(REC.categoryId);
+  $("#tbRef").textContent = REC.inspectionRef;
+  $("#tbRef").classList.remove("hide");
+  $("#tbCat").textContent = "Category " + cat.code;
+  $("#fTitle").textContent = cat.name;
+  $("#fSub").textContent = cat.sub + ".";
+  renderHeader();
+  renderInventory();
+  renderSections();
+  renderSignatures();
+  refreshProgress();
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  touch();
+  clearTimeout(saveTimer); lsSave(REC);
+  REC = null;
+  $("#scForm").classList.add("hide");
+  $("#actionbar").classList.add("hide");
+  $("#tbProg").classList.add("hide");
+  $("#tbRef").textContent = ""; $("#tbRef").classList.add("hide");
+  $("#tbCat").textContent = "";
+  $("#scPick").classList.remove("hide");
+  renderSaved();
+  window.scrollTo(0,0);
+}
+
+/* ---------- header ---------- */
+function renderHeader(){
+  const host = $("#hdrGrid");
+  host.innerHTML = "";
+  headerFieldsFor(REC.categoryId).forEach(f => {
+    const w = document.createElement("div");
+    w.className = "f";
+    const lab = '<label for="h_' + f.k + '">' + esc(f.label) +
+      (f.required ? ' <span class="req">*</span>' : "") + '</label>';
+    let ctl;
+    if(f.type === "select"){
+      ctl = '<select id="h_' + f.k + '"><option value="">— select —</option>' +
+        f.options.map(o => '<option value="' + o[0] + '"' +
+          (REC.header[f.k] === o[0] ? " selected" : "") + '>' + esc(o[1]) + '</option>').join("") +
+        '</select>';
+    } else {
+      ctl = '<input id="h_' + f.k + '" type="' + f.type + '" value="' +
+        esc(REC.header[f.k] || "") + '"' + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : "") + '>';
+    }
+    w.innerHTML = lab + ctl;
+    host.appendChild(w);
+  });
+  headerFieldsFor(REC.categoryId).forEach(f => {
+    const el = $("#h_" + f.k);
+    const handler = () => {
+      REC.header[f.k] = el.value;
+      el.classList.remove("err");
+      if(f.k === "inspectionDate") renderInventory();
+      if(f.k === "inspectionType"){ applyGates(REC); renderSections(); }
+      touch(); refreshProgress();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
+  });
+}
+
+/* ---------- sections + items ---------- */
+function renderSections(){
+  const host = $("#secHost");
+  const openState = {};
+  $$(".sec", host).forEach(s => openState[s.dataset.sec] = s.classList.contains("open"));
+  host.innerHTML = "";
+  const cat = REC.categoryId;
+
+  sectionsFor(cat).forEach((sec, idx) => {
+    const g = evalGate(sec, REC.header);
+    const items = itemsForSection(sec.id, cat);
+    const wrap = document.createElement("section");
+    wrap.className = "sec" + (g.applies ? "" : " gated");
+    wrap.dataset.sec = sec.id;
+    const isOpen = (sec.id in openState) ? openState[sec.id] : (idx === 0 && g.applies);
+    if(isOpen) wrap.classList.add("open");
+
+    wrap.innerHTML =
+      '<button class="sechd" type="button">' +
+        '<span class="tw">▶</span>' +
+        '<span class="ttl">' + (idx+1) + '. ' + esc(sec.title) + '</span>' +
+        '<span class="secmeta"><span class="dot"></span><span class="count"></span></span>' +
+      '</button>' +
+      (g.applies ? '<div class="secbody"></div>'
+                 : '<div class="gatenote">' +
+                   esc(sec.notApplicableText || "Not applicable to this inspection.") +
+                   '</div>');
+
+    $(".sechd", wrap).onclick = () => wrap.classList.toggle("open");
+
+    if(g.applies){
+      const body = $(".secbody", wrap);
+      if(sec.intro){
+        const i = document.createElement("div");
+        i.className = "secintro"; i.textContent = sec.intro;
+        body.appendChild(i);
+      }
+      const bulk = document.createElement("div");
+      bulk.className = "bulkrow";
+      const bAll = document.createElement("button");
+      bAll.className = "btn sm";
+      bAll.textContent = "Set section all compliant";
+      bAll.onclick = () => bulkSection(sec.id, items);
+      const bClr = document.createElement("button");
+      bClr.className = "btn sm danger";
+      bClr.textContent = "Clear section";
+      bClr.onclick = () => clearSection(sec.id, items);
+      const note = document.createElement("span");
+      note.className = "hint";
+      note.style.alignSelf = "center";
+      note.textContent = "Bulk-set items are flagged in the record.";
+      bulk.appendChild(bAll); bulk.appendChild(bClr); bulk.appendChild(note);
+      body.appendChild(bulk);
+
+      items.forEach(it => body.appendChild(renderItem(it)));
+    }
+    host.appendChild(wrap);
+  });
+  refreshProgress();
+}
+
+function bulkSection(secId, items){
+  const protectedStates = ["non_compliant","na","not_verified"];
+  const skipped = items.filter(it => protectedStates.indexOf(REC.responses[it.id].state) >= 0);
+  const measNeeded = items.filter(it => it.measurement &&
+    protectedStates.indexOf(REC.responses[it.id].state) < 0);
+  let msg = '<p style="margin-top:0">Sets every unanswered item in this section to <b>Compliant</b>. ' +
+    'Items already marked non-compliant, not applicable, or not verified are left alone.</p>';
+  if(skipped.length) msg += '<div class="warnbox"><b>Left untouched:</b> ' +
+    esc(skipped.map(i => i.id).join(", ")) + '</div>';
+  if(measNeeded.length) msg += '<div class="warnbox"><b>Still need a measured value:</b> ' +
+    esc(measNeeded.map(i => i.id).join(", ")) + '</div>';
+  msg += '<p>Recorded as <code>setMethod: "bulk"</code>.</p>';
+  modal("Set section all compliant", msg, [
+    { label:"Cancel" },
+    { label:"Set all compliant", pri:true, fn:() => {
+        items.forEach(it => {
+          const r = REC.responses[it.id];
+          if(protectedStates.indexOf(r.state) >= 0) return;
+          r.state = "compliant";
+          r.setMethod = "bulk";
+          r.updatedAt = nowISO();
+        });
+        touch();
+        renderSections();
+        openSection(secId);
+      } }
+  ]);
+}
+
+function clearSection(secId, items){
+  modal("Clear section?",
+    '<p style="margin-top:0">Clears every item in this section. Cannot be undone.</p>',
+    [ { label:"Cancel" },
+      { label:"Clear", danger:true, fn:() => {
+          items.forEach(it => {
+            const keep = REC.responses[it.id].scoped;
+            const gr = REC.responses[it.id].gateReason;
+            REC.responses[it.id] = blankResponse();
+            REC.responses[it.id].scoped = keep;
+            REC.responses[it.id].gateReason = gr;
+          });
+          touch(); renderSections(); openSection(secId);
+        } } ]);
+}
+
+function openSection(secId){
+  const s = $('.sec[data-sec="' + secId + '"]');
+  if(s) s.classList.add("open");
+}
+
+/* ---------- one checklist item ---------- */
+function renderItem(it){
+  const r = REC.responses[it.id];
+  const card = document.createElement("div");
+  card.className = "item";
+  card.id = "item_" + it.id;
+
+  /* head */
+  const chips = [];
+  if(it.ref){
+    (it.ref.instruments || []).forEach(x => chips.push('<span class="chip ref">' + esc(x) + '</span>'));
+    if(it.ref.national) chips.push('<span class="chip pin" title="Pin to the specific clause once the implementing regulations are to hand">' + esc(it.ref.national) + '</span>');
+    if(it.ref.sourceDoc) chips.push('<span class="chip">ref doc: ' + esc(it.ref.sourceDoc) + '</span>');
+  }
+  const hd = document.createElement("div");
+  hd.className = "itemhd";
+  hd.innerHTML =
+    '<span class="itemid">' + esc(it.id) + '</span>' +
+    (it.measurement ? '<span class="chip" style="margin-left:6px">measured value required</span>' : "") +
+    '<p class="itemtxt">' + esc(it.text) + '</p>' +
+    '<div class="chips">' + chips.join("") +
+      (it.guidance || (it.evidence && it.evidence.length)
+        ? '<button class="gbtn" type="button">Guidance ▾</button>' : "") +
+    '</div>';
+  card.appendChild(hd);
+
+  if(it.guidance || (it.evidence && it.evidence.length)){
+    const g = document.createElement("div");
+    g.className = "guide hide";
+    g.innerHTML = (it.guidance ? esc(it.guidance) : "") +
+      (it.evidence && it.evidence.length
+        ? '<div class="ev"><b>Look at:</b> ' + esc(it.evidence.join(" · ")) + '</div>' : "") +
+      (it.suggestSeverity
+        ? '<div class="ev"><b>Suggested if non-compliant:</b> ' + esc(it.suggestSeverity) + '</div>' : "");
+    card.appendChild(g);
+    $(".gbtn", hd).onclick = () => {
+      g.classList.toggle("hide");
+      $(".gbtn", hd).textContent = g.classList.contains("hide") ? "Guidance ▾" : "Guidance ▴";
+    };
+  }
+
+  /* four states */
+  const sw = document.createElement("div");
+  sw.className = "states";
+  STATES.forEach(s => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "st " + s.cls;
+    b.dataset.state = s.k;
+    b.setAttribute("aria-pressed", r.state === s.k ? "true" : "false");
+    b.innerHTML = esc(s.short) +
+      (r.state === s.k && r.setMethod === "bulk" ? '<span class="bulkflag">bulk</span>' : "");
+    b.onclick = () => setState(it, s.k);
+    sw.appendChild(b);
+  });
+  card.appendChild(sw);
+
+  const cond = document.createElement("div");
+  cond.className = "cond hide";
+  card.appendChild(cond);
+  paintItem(it, card);
+  return card;
+}
+
+function setState(it, state){
+  const r = REC.responses[it.id];
+  r.state = (r.state === state) ? null : state;
+  r.setMethod = r.state ? "individual" : null;
+  r.updatedAt = nowISO();
+  if(r.state !== "non_compliant"){ r.severity = null; r.finding = ""; r.correctiveAction = ""; r.dueDate = ""; }
+  if(r.state !== "na") r.naJustification = "";
+  if(r.state !== "not_verified"){ r.nvReason = ""; r.nvReasonOther = ""; }
+  paintItem(it);
+  /* Category 5: a source found on the day is recorded on the day —
+     the inventory table appears inline rather than deferring to a
+     separate Category 6 run. */
+  const cat = catById(REC.categoryId);
+  if(cat.sourceInventoryUnlockedBy === it.id) renderInventory();
+  touch(); refreshProgress();
+}
+
+/* Repaint state buttons + conditional panel. Never called while the
+   inspector is typing, so focus is not disturbed. */
+function paintItem(it, cardEl){
+  /* getElementById, NOT querySelector: item ids contain a dot
+     (BI.LEAK-03), which a CSS selector reads as a class. */
+  const card = cardEl || document.getElementById("item_" + it.id);
+  if(!card) return;
+  const r = REC.responses[it.id];
+
+  card.classList.remove("answered","s-non_compliant","s-na","s-not_verified","miss");
+  if(r.state){
+    card.classList.add("answered");
+    if(r.state !== "compliant") card.classList.add("s-" + r.state);
+  }
+  $$(".st", card).forEach(b => {
+    const on = r.state === b.dataset.state;
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    const label = STATES.find(s => s.k === b.dataset.state).short;
+    b.innerHTML = esc(label) + (on && r.setMethod === "bulk" ? '<span class="bulkflag">bulk</span>' : "");
+  });
+
+  const cond = $(".cond", card);
+  cond.className = "cond";
+  if(!r.state){ cond.classList.add("hide"); cond.innerHTML = ""; return; }
+  cond.classList.add(STATE_CLS[r.state]);
+  cond.innerHTML = condHTML(it, r);
+  wireCond(it, cond);
+}
+
+function measHTML(it, r){
+  const m = it.measurement;
+  if(!m) return "";
+  const val = (r.measurement && r.measurement.value != null) ? r.measurement.value : "";
+  const v = measVerdict(m, val === "" ? null : Number(val));
+  let thr = "";
+  if(m.threshold != null){
+    thr = '<div class="thr">Threshold: <b>' + esc(m.comparator) + " " + esc(m.threshold) +
+      " " + esc(m.unit) + '</b>' +
+      (v === null ? "" : '<span class="verdict ' + (v ? "p" : "f") + '">' +
+        (v ? "within threshold" : "EXCEEDS THRESHOLD") + '</span>') + '</div>';
+  }
+  return '<div class="meas">' +
+    '<div class="lb">' + esc(m.label) + ' <span class="req" style="color:var(--bad)">*</span></div>' +
+    '<div class="in"><input type="number" step="any" data-mv inputmode="decimal" value="' + esc(val) + '">' +
+      '<span class="un">' + esc(m.unit) + '</span></div>' + thr +
+    (m.note ? '<div class="thr">' + esc(m.note) + '</div>' : "") +
+    '</div>';
+}
+
+function condHTML(it, r){
+  const meas = (r.state !== "not_verified") ? measHTML(it, r) : "";
+  if(r.state === "compliant"){
+    return meas +
+      '<div class="f"><label>Notes <span class="hint" style="font-weight:400">(optional)</span></label>' +
+      '<textarea data-f="notes" placeholder="Optional.">' +
+      esc(r.notes) + '</textarea></div>';
+  }
+  if(r.state === "non_compliant"){
+    return meas +
+      '<div class="two">' +
+        '<div class="f"><label>Severity <span class="req">*</span></label>' +
+          '<select data-f="severity"><option value="">— select —</option>' +
+          SEVERITIES.map(s => '<option value="' + s[0] + '"' +
+            (r.severity === s[0] ? " selected" : "") + '>' + s[1] + '</option>').join("") +
+          '</select>' +
+          (it.suggestSeverity ? '<span class="hint">Suggested: <b>' + esc(it.suggestSeverity) + '</b></span>' : "") +
+        '</div>' +
+        '<div class="f"><label>Corrective action due by <span class="req">*</span></label>' +
+          '<input type="date" data-f="dueDate" value="' + esc(r.dueDate) + '"></div>' +
+      '</div>' +
+      '<div class="f"><label>Finding — what was observed <span class="req">*</span></label>' +
+        '<textarea data-f="finding" placeholder="What was observed, where, against which requirement.">' +
+        esc(r.finding) + '</textarea></div>' +
+      '<div class="f"><label>Required corrective action <span class="req">*</span></label>' +
+        '<textarea data-f="correctiveAction" placeholder="What the licensee must do.">' +
+        esc(r.correctiveAction) + '</textarea></div>' +
+      '<div class="f"><label>Notes <span class="hint" style="font-weight:400">(optional)</span></label>' +
+        '<textarea data-f="notes">' + esc(r.notes) + '</textarea></div>';
+  }
+  if(r.state === "na"){
+    return meas +
+      '<div class="f"><label>Justification for “not applicable” <span class="req">*</span></label>' +
+      '<textarea data-f="naJustification" placeholder="Why this cannot apply here.">' +
+      esc(r.naJustification) + '</textarea></div>';
+  }
+  /* not_verified */
+  return '<div class="f"><label>Reason not verified <span class="req">*</span></label>' +
+      '<select data-f="nvReason"><option value="">— select —</option>' +
+      NV_REASONS.map(o => '<option value="' + o[0] + '"' +
+        (r.nvReason === o[0] ? " selected" : "") + '>' + esc(o[1]) + '</option>').join("") +
+      '</select></div>' +
+    '<div class="f' + (r.nvReason === "other" ? "" : " hide") + '" data-nvother>' +
+      '<label>Specify <span class="req">*</span></label>' +
+      '<textarea data-f="nvReasonOther">' + esc(r.nvReasonOther) + '</textarea></div>' +
+    '<div class="f"><label>Notes <span class="hint" style="font-weight:400">(optional)</span></label>' +
+      '<textarea data-f="notes">' + esc(r.notes) + '</textarea></div>';
+}
+
+function wireCond(it, cond){
+  const r = REC.responses[it.id];
+  $$("[data-f]", cond).forEach(el => {
+    const k = el.dataset.f;
+    const h = () => {
+      r[k] = el.value; r.updatedAt = nowISO();
+      el.classList.remove("err");
+      if(k === "nvReason"){
+        const o = $("[data-nvother]", cond);
+        if(o) o.classList.toggle("hide", el.value !== "other");
+        refreshProgress();
+      }
+      if(k === "severity") refreshProgress();
+      touch();
+    };
+    el.addEventListener("input", h);
+    el.addEventListener("change", h);
+  });
+  const mv = $("[data-mv]", cond);
+  if(mv){
+    const m = it.measurement;
+    mv.addEventListener("input", () => {
+      const raw = mv.value;
+      r.measurement = (raw === "") ? null : {
+        label:m.label, unit:m.unit, value:Number(raw),
+        threshold:m.threshold, comparator:m.comparator
+      };
+      r.updatedAt = nowISO();
+      mv.classList.remove("err");
+      /* live verdict without touching the input's focus */
+      const box = mv.closest(".meas");
+      const thr = $(".thr", box);
+      if(m.threshold != null && thr){
+        const v = measVerdict(m, raw === "" ? null : Number(raw));
+        thr.innerHTML = 'Threshold: <b>' + esc(m.comparator) + " " + esc(m.threshold) + " " +
+          esc(m.unit) + '</b>' + (v === null ? "" :
+          '<span class="verdict ' + (v ? "p" : "f") + '">' +
+          (v ? "within threshold" : "EXCEEDS THRESHOLD") + '</span>');
+      }
+      touch();
+    });
+  }
+}
+
+/* ---------- progress ---------- */
+function refreshProgress(){
+  if(!REC) return;
+  const p = progress(REC);
+  const pct = p.total ? Math.round(p.done / p.total * 100) : 0;
+  $("#pbar").classList.toggle("done", p.done === p.total && p.total > 0);
+  $("#pbar").firstElementChild.style.width = pct + "%";
+  $("#pDone").textContent = p.done;
+  $("#pTotal").textContent = p.total;
+  const outEl = $("#pOut");
+  outEl.classList.toggle("hide", p.out === 0);
+  outEl.textContent = p.out + " out of scope";
+  const f = p.findings;
+  const nf = f.critical + f.major + f.minor;
+  $("#pFind").innerHTML = nf
+    ? '<b style="color:var(--bad)">' + nf + ' finding' + (nf>1?"s":"") + '</b> — ' +
+      f.critical + ' critical, ' + f.major + ' major, ' + f.minor + ' minor'
+    : "";
+  sectionsFor(REC.categoryId).forEach(sec => {
+    const el = $('.sec[data-sec="' + sec.id + '"]');
+    if(!el) return;
+    const s = p.bySec[sec.id];
+    /* keep the base classes on both nodes — they are the lookup handles */
+    const dot = $(".dot", el), cnt = $(".count", el);
+    dot.className = "dot";
+    cnt.className = "count";
+    if(s.total === 0){
+      dot.classList.add("hide");
+      cnt.classList.add("na-tag");
+      cnt.textContent = "not applicable";
+    }
+    else {
+      cnt.textContent = s.done + "/" + s.total;
+      if(s.flagged) dot.classList.add("flag");
+      else if(s.done === s.total) dot.classList.add("full");
+      else if(s.done > 0) dot.classList.add("part");
+    }
+  });
+}
+
+/* ===================================================================
+   SOURCE INVENTORY
+=================================================================== */
+function blankSource(){
+  return { nuclide:"", serial:"", activity:"", activityUnit:"GBq", activityDate:"",
+           location:"", leakTestDate:"", leakTestResult:"", registerReconciled:"" };
+}
+
+function inventoryVisible(){
+  const cat = catById(REC.categoryId);
+  if(cat.sourceInventory) return true;
+  /* Category 5: hidden until the embedded-source item says otherwise.
+     A source found on the day is recorded on the day. */
+  if(cat.sourceInventoryUnlockedBy){
+    const r = REC.responses[cat.sourceInventoryUnlockedBy];
+    if(r && r.state === "non_compliant") return true;
+  }
+  return false;
+}
+
+function renderInventory(){
+  const card = $("#invCard");
+  if(!inventoryVisible()){ card.classList.add("hide"); return; }
+  card.classList.remove("hide");
+  const body = $("#invBody");
+  body.innerHTML = "";
+  if(!REC.sources.length) REC.sources.push(blankSource());
+
+  REC.sources.forEach((s, i) => {
+    const tr = document.createElement("tr");
+    const hl = HALF_LIVES[s.nuclide];
+    const corrected = decayCorrect(Number(s.activity), s.nuclide, s.activityDate,
+                                   REC.header.inspectionDate);
+    tr.innerHTML =
+      '<td><select data-s="nuclide"><option value=""></option>' +
+        Object.keys(HALF_LIVES).map(n => '<option value="' + n + '"' +
+          (s.nuclide === n ? " selected" : "") + '>' + n + '</option>').join("") +
+        '</select></td>' +
+      '<td><input type="text" data-s="serial" value="' + esc(s.serial) + '"></td>' +
+      '<td><input type="number" step="any" inputmode="decimal" data-s="activity" value="' + esc(s.activity) + '"></td>' +
+      '<td><select data-s="activityUnit">' + ACTIVITY_UNITS.map(u =>
+          '<option value="' + u + '"' + (s.activityUnit === u ? " selected" : "") + '>' + u + '</option>').join("") +
+        '</select></td>' +
+      '<td><input type="date" data-s="activityDate" value="' + esc(s.activityDate) + '"></td>' +
+      '<td class="calc">' + (corrected == null ? "" :
+          esc(fmtActivity(corrected)) + " " + esc(s.activityUnit)) +
+        '<small>' + (hl ? "half-life " + esc(hl.display) : "select nuclide") + '</small></td>' +
+      '<td><input type="text" data-s="location" value="' + esc(s.location) + '"></td>' +
+      '<td><input type="date" data-s="leakTestDate" value="' + esc(s.leakTestDate) + '"></td>' +
+      '<td><input type="text" data-s="leakTestResult" placeholder="e.g. &lt;20 Bq" value="' + esc(s.leakTestResult) + '"></td>' +
+      '<td><select data-s="registerReconciled"><option value=""></option>' +
+        '<option value="Y"' + (s.registerReconciled === "Y" ? " selected" : "") + '>Yes</option>' +
+        '<option value="N"' + (s.registerReconciled === "N" ? " selected" : "") + '>No</option>' +
+        '</select></td>' +
+      '<td><button class="rm" title="Remove row">✕</button></td>';
+
+    $$("[data-s]", tr).forEach(el => {
+      const k = el.dataset.s;
+      const h = () => {
+        s[k] = el.value;
+        touch();
+        if(k === "nuclide" || k === "activity" || k === "activityDate" || k === "activityUnit"){
+          const c = decayCorrect(Number(s.activity), s.nuclide, s.activityDate, REC.header.inspectionDate);
+          const hh = HALF_LIVES[s.nuclide];
+          const cell = $("td.calc", tr);
+          cell.innerHTML = (c == null ? "" : esc(fmtActivity(c)) + " " + esc(s.activityUnit)) +
+            '<small>' + (hh ? "half-life " + esc(hh.display) : "select nuclide") + '</small>';
+        }
+      };
+      el.addEventListener("input", h);
+      el.addEventListener("change", h);
+    });
+    $(".rm", tr).onclick = () => {
+      REC.sources.splice(i,1);
+      if(!REC.sources.length) REC.sources.push(blankSource());
+      touch(); renderInventory();
+    };
+    body.appendChild(tr);
+  });
+}
+
+/* ===================================================================
+   SIGNATURE PADS
+=================================================================== */
+function setupPad(role){
+  const canvas = $("#pad_" + role);
+  const wrap = $("#padwrap_" + role);
+  const ctx = canvas.getContext("2d");
+  let drawing = false, dirty = false, last = null;
+
+  function size(){
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if(!w || !h) return;
+    const prev = REC && REC.signatures[role].image;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineWidth = 2.2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.strokeStyle = "#0d1b2a";
+    ctx.clearRect(0,0,w,h);
+    if(prev){
+      const img = new Image();
+      img.onload = () => ctx.drawImage(img, 0, 0, w, h);
+      img.src = prev;
+    }
+  }
+  function pos(e){
+    const r = canvas.getBoundingClientRect();
+    return { x:e.clientX - r.left, y:e.clientY - r.top };
+  }
+  function start(e){
+    if(!REC) return;
+    if(e.preventDefault) e.preventDefault();
+    drawing = true; last = pos(e);
+    if(canvas.setPointerCapture && e.pointerId != null){
+      try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    }
+  }
+  function move(e){
+    if(!drawing) return;
+    if(e.preventDefault) e.preventDefault();
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p; dirty = true;
+  }
+  function end(){
+    if(!drawing) return;
+    drawing = false;
+    if(dirty) commit();
+  }
+  function commit(){
+    REC.signatures[role].image = canvas.toDataURL("image/png");
+    REC.signatures[role].signedAt = nowISO();
+    wrap.classList.add("signed");
+    $("#sigTs_" + role).textContent = "Signed " + fmtDateTime(REC.signatures[role].signedAt);
+    touch(); refreshValidationPanelIfOpen();
+  }
+
+  if(window.PointerEvent){
+    canvas.addEventListener("pointerdown", start);
+    canvas.addEventListener("pointermove", move);
+    canvas.addEventListener("pointerup", end);
+    canvas.addEventListener("pointercancel", end);
+    canvas.addEventListener("pointerleave", end);
+  } else {
+    /* fallback for browsers without Pointer Events */
+    const t = e => e.touches && e.touches[0] ? e.touches[0] : e;
+    canvas.addEventListener("touchstart", e => { e.preventDefault(); start(t(e)); }, {passive:false});
+    canvas.addEventListener("touchmove",  e => { e.preventDefault(); move(t(e));  }, {passive:false});
+    canvas.addEventListener("touchend", end);
+    canvas.addEventListener("touchcancel", end);
+    canvas.addEventListener("mousedown", start);
+    canvas.addEventListener("mousemove", move);
+    canvas.addEventListener("mouseup", end);
+    canvas.addEventListener("mouseleave", end);
+  }
+  window.addEventListener("resize", size);
+  window.addEventListener("orientationchange", () => setTimeout(size, 300));
+
+  return {
+    resize: size,
+    clear(){
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0,0,w,h);
+      dirty = false;
+      REC.signatures[role].image = null;
+      REC.signatures[role].signedAt = null;
+      wrap.classList.remove("signed");
+      $("#sigTs_" + role).textContent = "";
+      touch(); refreshValidationPanelIfOpen();
+    }
+  };
+}
+
+let PADS = {};
+function renderSignatures(){
+  ["inspector","representative"].forEach(role => {
+    if(!PADS[role]) PADS[role] = setupPad(role);
+    const s = REC.signatures[role];
+    const nameEl = $("#signame_" + role);
+    /* Prefill from the header the first time only; typed names win. */
+    if(!s.name){
+      s.name = role === "inspector"
+        ? (REC.header.inspectors || "") : (REC.header.facilityRepresentative || "");
+    }
+    nameEl.value = s.name;
+    if(!nameEl.dataset.wired){
+      nameEl.dataset.wired = "1";
+      nameEl.addEventListener("input", () => {
+        REC.signatures[role].name = nameEl.value;
+        nameEl.classList.remove("err");
+        touch(); refreshValidationPanelIfOpen();
+      });
+    }
+    $("#padwrap_" + role).classList.toggle("signed", !!s.image);
+    $("#sigTs_" + role).textContent = s.signedAt ? "Signed " + fmtDateTime(s.signedAt) : "";
+    PADS[role].resize();
+  });
+}
+$$("[data-clearsig]").forEach(b => {
+  b.onclick = () => { if(REC) PADS[b.dataset.clearsig].clear(); };
+});
+
+/* ===================================================================
+   VALIDATION PANEL
+=================================================================== */
+let vPanelOpen = false;
+
+function refreshValidationPanelIfOpen(){ if(vPanelOpen) renderValidationPanel(); }
+
+function renderValidationPanel(){
+  vPanelOpen = true;
+  const v = validate(REC);
+  const host = $("#vHost");
+  const groups = [
+    ["Header", v.header],
+    ["Checklist items", v.items],
+    ["Signatures", v.signatures]
+  ].filter(g => g[1].length);
+
+  if(!v.total){
+    host.innerHTML =
+      '<div class="vpanel ok"><div class="hd">Complete — ready to export</div>' +
+      '<div style="padding:14px">All items answered, all required fields and measured values ' +
+      'recorded, both signatures captured.</div></div>';
+    return;
+  }
+
+  let html = '<div class="vpanel"><div class="hd">PDF export blocked — ' + v.total +
+    ' item' + (v.total>1?"s":"") + ' outstanding</div><ul class="vlist">';
+  groups.forEach(g => {
+    g[1].forEach(e => {
+      html += '<li><button data-jump="' + esc(e.target) + '">' +
+        '<span class="vid">' + esc(e.label) + '</span>' +
+        '<span class="vmsg">' + esc(e.msg) + '</span></button></li>';
+    });
+  });
+  html += '</ul></div>';
+  host.innerHTML = html;
+
+  $$("[data-jump]", host).forEach(b => {
+    b.onclick = () => jumpTo(b.dataset.jump);
+  });
+}
+
+function jumpTo(targetId){
+  const el = document.getElementById(targetId);
+  if(!el) return;
+  const sec = el.closest(".sec");
+  if(sec) sec.classList.add("open");
+  const card = el.closest(".item") || el;
+  card.classList.add("jump");
+  setTimeout(() => card.classList.remove("jump"), 1500);
+  const y = el.getBoundingClientRect().top + window.pageYOffset - ($("#topbar").offsetHeight + 16);
+  window.scrollTo({ top:y, behavior:"smooth" });
+  if(el.tagName === "INPUT" || el.tagName === "SELECT" || el.tagName === "TEXTAREA"){
+    setTimeout(() => { el.classList.add("err"); el.focus({preventScroll:true}); }, 400);
+  }
+}
+
+/* mark every offending field so they are findable without the panel */
+function markErrors(){
+  const v = validate(REC);
+  $$(".item").forEach(c => c.classList.remove("miss"));
+  v.items.forEach(e => {
+    const c = document.getElementById(e.target);
+    if(c) c.classList.add("miss");
+  });
+  v.header.forEach(e => {
+    const el = document.getElementById(e.target);
+    if(el) el.classList.add("err");
+  });
+}
+
+/* ===================================================================
+   JSON EXPORT  (always allowed; carries status + validation summary)
+=================================================================== */
+function buildExport(rec){
+  const cat = catById(rec.categoryId);
+  const v = validate(rec);
+  const out = {
+    schemaVersion: rec.schemaVersion,
+    generator: { tool:"Radiological Facility Inspection Checklist", build:APP.build },
+    inspectionRef: rec.inspectionRef,
+    status: v.total === 0 ? "complete" : "draft",
+    exportedAt: nowISO(),
+    createdAt: rec.createdAt,
+    updatedAt: rec.updatedAt,
+    category: { id:cat.id, code:cat.code, name:cat.name },
+    regulator: { authority:REGULATOR.name, instrument:REGULATOR.instrument },
+    header: JSON.parse(JSON.stringify(rec.header)),
+    progress: null,
+    sections: [],
+    sources: [],
+    findings: [],
+    signatures: {},
+    validation: { outstanding:v.total,
+                  header:v.header.map(e => e.msg),
+                  items:v.items.map(e => ({ item:e.id, issue:e.msg })),
+                  signatures:v.signatures.map(e => e.msg) }
+  };
+  out.progress = progress(rec);
+
+  sectionsFor(rec.categoryId).forEach(sec => {
+    const g = evalGate(sec, rec.header);
+    const S = { id:sec.id, title:sec.title, applies:g.applies, gateReason:g.reason, items:[] };
+    itemsForSection(sec.id, rec.categoryId).forEach(it => {
+      const r = rec.responses[it.id];
+      const st = effState(r);
+      const rec_ = {
+        id: it.id, text: it.text,
+        ref: it.ref || null,
+        state: st,
+        setMethod: r.setMethod,
+        scoped: r.scoped,
+        gateReason: r.gateReason,
+        severity: r.severity || null,
+        finding: r.finding || null,
+        correctiveAction: r.correctiveAction || null,
+        dueDate: r.dueDate || null,
+        naJustification: r.naJustification || null,
+        notVerifiedReason: r.nvReason || null,
+        notVerifiedReasonOther: r.nvReasonOther || null,
+        notes: r.notes || null,
+        measurement: it.measurement ? {
+          label: it.measurement.label, unit: it.measurement.unit,
+          value: (r.measurement && r.measurement.value != null) ? r.measurement.value : null,
+          threshold: it.measurement.threshold, comparator: it.measurement.comparator,
+          withinThreshold: measVerdict(it.measurement,
+            (r.measurement && r.measurement.value != null) ? Number(r.measurement.value) : null)
+        } : null,
+        updatedAt: r.updatedAt
+      };
+      S.items.push(rec_);
+      if(st === "non_compliant") out.findings.push({
+        item:it.id, section:sec.title, text:it.text,
+        severity:r.severity, finding:r.finding,
+        correctiveAction:r.correctiveAction, dueDate:r.dueDate
+      });
+    });
+    out.sections.push(S);
+  });
+
+  rec.sources.forEach(s => {
+    if(!s.nuclide && !s.serial && !s.activity) return;
+    const c = decayCorrect(Number(s.activity), s.nuclide, s.activityDate, rec.header.inspectionDate);
+    out.sources.push({
+      radionuclide:s.nuclide || null, serialNumber:s.serial || null,
+      activity: s.activity === "" ? null : Number(s.activity),
+      activityUnit:s.activityUnit,
+      activityDate:s.activityDate || null,
+      halfLifeDays: HALF_LIVES[s.nuclide] ? HALF_LIVES[s.nuclide].d : null,
+      decayCorrectedActivity: c == null ? null : Number(c.toPrecision(6)),
+      decayCorrectedTo: rec.header.inspectionDate || null,
+      location:s.location || null,
+      leakTestDate:s.leakTestDate || null,
+      leakTestResult:s.leakTestResult || null,
+      registerReconciled: s.registerReconciled || null
+    });
+  });
+
+  /* No ?? or ?. anywhere in this file: both are parse-time errors on
+     Safari below 13.4, and a parse error stops the whole script. */
+  const order = { critical:0, major:1, minor:2 };
+  const rank = s => (order[s] === undefined ? 9 : order[s]);
+  out.findings.sort((a,b) => rank(a.severity) - rank(b.severity));
+
+  ["inspector","representative"].forEach(role => {
+    const s = rec.signatures[role];
+    out.signatures[role] = { name:s.name || null, signedAt:s.signedAt,
+                             signatureImagePng: s.image || null };
+  });
+  return out;
+}
+
+function download(name, text, mime){
+  const blob = new Blob([text], { type: mime || "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1200);
+}
+
+function exportJSON(){
+  const data = buildExport(REC);
+  download(REC.inspectionRef + ".json", JSON.stringify(data, null, 2));
+  const v = validate(REC);
+  if(v.total){
+    modal("Exported as draft",
+      '<p style="margin-top:0"><b>' + v.total + '</b> outstanding. The JSON is stamped ' +
+      '<code>"status": "draft"</code> with a <code>validation</code> block listing what is missing. ' +
+      'PDF stays blocked until complete.</p>',
+      [ { label:"OK", pri:true } ]);
+  }
+}
+
+/* ===================================================================
+   PDF EXPORT — JS pagination into fixed A4 pages, then window.print()
+
+   Browsers do not support CSS paged-media margin boxes, so "Page X of Y"
+   cannot come from CSS. The content is therefore flowed into explicit
+   A4 page elements here, which makes both X and Y exact.
+=================================================================== */
+const PAGE_USABLE_MM = 265;
+
+function mm(v){
+  const d = document.createElement("div");
+  d.style.cssText = "position:absolute;visibility:hidden;height:" + v + "mm";
+  document.body.appendChild(d);
+  const px = d.offsetHeight;
+  d.remove();
+  return px;
+}
+
+function el(html){
+  const d = document.createElement("div");
+  d.innerHTML = html;
+  return d.firstElementChild;
+}
+
+function buildPrint(rec){
+  const cat = catById(rec.categoryId);
+  const data = buildExport(rec);
+  const H = rec.header;
+  const blocks = [];
+  const push = h => blocks.push({ el: el(h) });
+  const pushTable = (head, rows, cls) => blocks.push({ table:{ head, rows, cls: cls || "pk" } });
+
+  const typeLabel = (HEADER_FIELDS.find(f => f.k === "inspectionType").options
+    .find(o => o[0] === H.inspectionType) || ["",""])[1];
+  const statusLabel = (() => {
+    const f = HEADER_FIELDS.find(x => x.k === "unitStatus");
+    if(!f) return null;
+    const o = (f.options.find(o => o[0] === H.unitStatus) || null);
+    return o ? o[1] : null;
+  })();
+
+  /* --- title --- */
+  push('<div><h1 class="pt">Radiological Facility Inspection Report</h1>' +
+    '<p class="pst">Category ' + esc(cat.code) + " — " + esc(cat.name) + '<br>' +
+    esc(REGULATOR.name) + ' — ' + esc(REGULATOR.instrument) + '</p></div>');
+
+  /* --- header --- */
+  push('<h2 class="ph2">1. Inspection details</h2>');
+  const kv = [
+    ["Inspection reference", rec.inspectionRef],
+    ["Facility name", H.facilityName],
+    ["Department / unit", H.department],
+    ["Licence / registration reference", H.licenceRef],
+    ["Inspection date and time", (H.inspectionDate||"") + " " + (H.inspectionTime||"")],
+    ["Inspection type", typeLabel],
+    ["Inspector(s)", H.inspectors],
+    ["Accompanying facility representative", H.facilityRepresentative],
+    ["Previous inspection reference", H.previousInspectionRef || "None"]
+  ];
+  if(statusLabel) kv.push(["Status of the unit", statusLabel]);
+  kv.push(["Report generated", fmtDateTime(nowISO())]);
+  push('<div class="kv">' + kv.map(r =>
+    '<div>' + esc(r[0]) + '</div><div>' + esc(r[1] || "Not recorded") + '</div>').join("") + '</div>');
+
+  /* --- findings summary, at the front --- */
+  const F = data.findings;
+  push('<h2 class="ph2">2. Findings summary</h2>');
+  if(!F.length){
+    push('<p style="font-size:10.5px;margin:0 0 2mm">No non-compliant items were recorded at this inspection.</p>');
+  } else {
+    const c = data.progress.findings;
+    push('<p style="font-size:10.5px;margin:0 0 2mm"><b>' + F.length + ' finding' +
+      (F.length>1?"s":"") + '</b> — ' + c.critical + ' critical, ' + c.major +
+      ' major, ' + c.minor + ' minor. Listed by severity.</p>');
+    const head = '<tr><th style="width:20mm">Item</th><th style="width:16mm">Severity</th>' +
+      '<th>Finding</th><th>Corrective action</th><th style="width:20mm">Due</th></tr>';
+    const rows = F.map(f =>
+      '<tr><td class="n">' + esc(f.item) + '</td>' +
+      '<td class="n"><span class="sevtag ' + esc(f.severity) + '">' +
+        esc((f.severity||"").toUpperCase()) + '</span></td>' +
+      '<td>' + esc(f.finding) + '</td>' +
+      '<td>' + esc(f.correctiveAction) + '</td>' +
+      '<td class="n">' + esc(f.dueDate) + '</td></tr>');
+    pushTable(head, rows);
+  }
+
+  /* --- source inventory --- */
+  if(data.sources.length){
+    push('<h2 class="ph2">3. Source inventory</h2>');
+    const head = '<tr><th>Radionuclide</th><th>Serial</th><th>Activity</th><th>Activity date</th>' +
+      '<th>Decay-corrected</th><th>Location</th><th>Leak test</th><th>Result</th><th>Recon.</th></tr>';
+    const rows = data.sources.map(s =>
+      '<tr><td class="n">' + esc(s.radionuclide || "") + '</td>' +
+      '<td class="n">' + esc(s.serialNumber || "") + '</td>' +
+      '<td class="n">' + esc(s.activity == null ? "" : s.activity + " " + s.activityUnit) + '</td>' +
+      '<td class="n">' + esc(s.activityDate || "") + '</td>' +
+      '<td class="n">' + esc(s.decayCorrectedActivity == null ? "" :
+        fmtActivity(s.decayCorrectedActivity) + " " + s.activityUnit) + '</td>' +
+      '<td>' + esc(s.location || "") + '</td>' +
+      '<td class="n">' + esc(s.leakTestDate || "") + '</td>' +
+      '<td class="n">' + esc(s.leakTestResult || "") + '</td>' +
+      '<td class="n">' + esc(s.registerReconciled || "") + '</td></tr>');
+    pushTable(head, rows);
+    push('<p class="pnote">Decay-corrected to the inspection date.</p>');
+  }
+
+  /* --- full checklist --- */
+  const secNo = data.sources.length ? 4 : 3;
+  push('<h2 class="ph2">' + secNo + '. Checklist record</h2>');
+  data.sections.forEach(S => {
+    const items = S.items;
+    push('<h3 class="ph3">' + esc(S.title) +
+      (S.applies ? "" : '<span class="pbadge">OUT OF SCOPE</span>') + '</h3>');
+    if(!S.applies){
+      push('<p class="pnote">' + esc(S.gateReason) +
+        ' — items below were not required at this inspection and are excluded from the completeness count.</p>');
+    }
+    items.forEach(i => {
+      const extra = [];
+      if(i.measurement && i.measurement.value != null){
+        let mtxt = i.measurement.value + " " + i.measurement.unit;
+        if(i.measurement.threshold != null)
+          mtxt += " (threshold " + i.measurement.comparator + " " + i.measurement.threshold +
+            " " + i.measurement.unit + " — " +
+            (i.measurement.withinThreshold ? "within" : "EXCEEDED") + ")";
+        extra.push(["Measured", mtxt]);
+      }
+      if(i.severity) extra.push(["Severity", '<span class="sevtag ' + esc(i.severity) + '">' +
+        esc(i.severity.toUpperCase()) + "</span>"]);
+      if(i.finding) extra.push(["Finding", esc(i.finding)]);
+      if(i.correctiveAction) extra.push(["Corrective action", esc(i.correctiveAction)]);
+      if(i.dueDate) extra.push(["Due by", esc(i.dueDate)]);
+      if(i.naJustification) extra.push(["N/A justification", esc(i.naJustification)]);
+      if(i.notVerifiedReason){
+        const lbl = (NV_REASONS.find(o => o[0] === i.notVerifiedReason) || ["",""])[1];
+        extra.push(["Not verified", esc(lbl) +
+          (i.notVerifiedReasonOther ? " — " + esc(i.notVerifiedReasonOther) : "")]);
+      }
+      if(i.notes) extra.push(["Notes", esc(i.notes)]);
+      if(i.setMethod) extra.push(["Recorded", i.setMethod === "bulk"
+        ? "set by section bulk action" : "set individually"]);
+
+      push('<div class="pitem"><div class="a">' +
+        '<span class="pid">' + esc(i.id) + '</span>' +
+        '<span class="ptx">' + esc(i.text) + '</span>' +
+        '<span class="pstate S-' + esc(i.state || "none") + '">' +
+          esc(STATE_LABEL[i.state] || "NOT RECORDED") + '</span></div>' +
+        (extra.length ? '<div class="b">' + extra.map(e =>
+          '<div class="r"><span class="k">' + esc(e[0]) + '</span><span>' + e[1] + '</span></div>'
+        ).join("") + '</div>' : "") +
+      '</div>');
+    });
+  });
+
+  /* --- signatures --- */
+  const sigNo = secNo + 1;
+  push('<h2 class="ph2">' + sigNo + '. Signatures</h2>');
+  const sigCell = (role, title) => {
+    const s = data.signatures[role];
+    return '<div class="psig"><div class="t">' + esc(title) + '</div>' +
+      '<div class="im">' + (s.signatureImagePng
+        ? '<img src="' + s.signatureImagePng + '" alt="">' : "") + '</div>' +
+      '<div class="m"><b>Name:</b> ' + esc(s.name || "") + '<br>' +
+      '<b>Signed:</b> ' + esc(fmtDateTime(s.signedAt) || "") + '</div></div>';
+  };
+  push('<div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">' +
+    sigCell("inspector","Inspector") +
+    sigCell("representative","Facility representative") + '</div>');
+  return { blocks, data };
+}
+
+/* ---------- flow blocks into A4 pages ---------- */
+function paginate(blocks, rec){
+  const root = $("#printRoot");
+  root.innerHTML = "";
+  const gauge = document.createElement("div");
+  gauge.className = "pp-measure";
+  document.body.appendChild(gauge);
+  const maxH = mm(PAGE_USABLE_MM);
+
+  const pages = [];
+  let cur = null, used = 0;
+  function newPage(){ cur = document.createElement("div"); pages.push(cur); used = 0; }
+  /* offsetHeight excludes margins; the print blocks all carry vertical
+     margins, so measuring without them under-counts and the last block
+     on a page overruns the footer. Margin collapsing is ignored, which
+     errs towards a page break rather than an overrun. */
+  function outerH(node){
+    const cs = getComputedStyle(node);
+    return node.offsetHeight +
+      (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0);
+  }
+  function measure(node){
+    gauge.appendChild(node);
+    const h = outerH(node);
+    gauge.removeChild(node);
+    return h;
+  }
+  function add(node, h){ cur.appendChild(node); used += h; }
+  newPage();
+
+  blocks.forEach((b, idx) => {
+    if(b.el){
+      const h = measure(b.el);
+      /* keep-with-next: a section heading must not be the last thing on
+         a page with its items overleaf. */
+      let need = h;
+      if(/\bph2\b|\bph3\b/.test(b.el.className || "")){
+        const nx = blocks[idx+1];
+        if(nx && nx.el) need += measure(nx.el);
+        else if(nx && nx.table) need += mm(18);
+      }
+      if(used + need > maxH && used > 0) newPage();
+      add(b.el, h);
+      return;
+    }
+    /* splittable table: fill the remaining space, continue on next pages */
+    let rows = b.table.rows.slice();
+    while(rows.length){
+      const avail = maxH - used;
+      const t = document.createElement("table");
+      t.className = b.table.cls;
+      t.innerHTML = "<thead>" + b.table.head + "</thead><tbody></tbody>";
+      const tb = $("tbody", t);
+      gauge.appendChild(t);
+      let n = 0;
+      while(n < rows.length){
+        tb.insertAdjacentHTML("beforeend", rows[n]);
+        if(outerH(t) > avail){ tb.lastElementChild.remove(); break; }
+        n++;
+      }
+      const h = outerH(t);
+      gauge.removeChild(t);
+      if(n === 0){
+        if(used === 0){ /* one row taller than a page: force it */
+          tb.insertAdjacentHTML("beforeend", rows[0]);
+          add(t, maxH); rows = rows.slice(1);
+        } else newPage();
+        continue;
+      }
+      add(t, h);
+      rows = rows.slice(n);
+      if(rows.length) newPage();
+    }
+  });
+
+  gauge.remove();
+
+  const total = pages.length;
+  pages.forEach((body, i) => {
+    const p = document.createElement("div");
+    p.className = "pp";
+    const rh = document.createElement("div");
+    rh.className = "rh";
+    const who = [rec.header.facilityName, rec.header.department]
+      .filter(x => String(x || "").trim()).join(" \u2014 ");
+    rh.innerHTML = '<span>' + esc(who) + '</span><span>' + esc(rec.inspectionRef) + '</span>';
+    const rf = document.createElement("div");
+    rf.className = "rf";
+    rf.innerHTML = '<span>' + esc(REGULATOR.name) + '</span>' +
+      '<span>Page ' + (i+1) + ' of ' + total + '</span>';
+    const bd = document.createElement("div");
+    bd.className = "body";
+    while(body.firstChild) bd.appendChild(body.firstChild);
+    p.appendChild(rh); p.appendChild(bd); p.appendChild(rf);
+    root.appendChild(p);
+  });
+  return total;
+}
+
+function exportPDF(){
+  const v = validate(REC);
+  if(v.total){
+    markErrors();
+    renderValidationPanel();
+    modal("Export blocked",
+      '<p style="margin-top:0"><b>' + v.total + '</b> outstanding. The panel at the foot of the ' +
+      'form lists each one; every line jumps to the item.</p>',
+      [ { label:"Show me", pri:true, fn:() => {
+            const first = v.header[0] || v.items[0] || v.signatures[0];
+            if(first) setTimeout(() => jumpTo(first.target), 120);
+          } } ]);
+    return;
+  }
+  const built = buildPrint(REC);
+  const n = paginate(built.blocks, REC);
+  REC.status = "exported";
+  touch();
+  modal("Report ready — " + n + " page" + (n>1?"s":""),
+    '<div class="warnbox"><b>In the print dialog:</b> destination <b>Save as PDF</b>, ' +
+    'paper <b>A4</b>, margins <b>None</b>, scale <b>100%</b>, and <b>headers and footers off</b> — ' +
+    'the browser\u2019s own header would overprint the report\u2019s.</div>',
+    [ { label:"Cancel" },
+      { label:"Open print dialog", pri:true, fn:() => setTimeout(() => window.print(), 150) } ]);
+}
+
+/* ===================================================================
+   WIRING + BOOT
+=================================================================== */
+$("#btnPdf").onclick   = () => { if(REC) exportPDF(); };
+$("#btnJson").onclick  = () => { if(REC) exportJSON(); };
+$("#btnCheck").onclick = () => {
+  if(!REC) return;
+  markErrors();
+  renderValidationPanel();
+  const host = $("#vHost");
+  const y = host.getBoundingClientRect().top + window.pageYOffset - ($("#topbar").offsetHeight + 16);
+  window.scrollTo({ top:y, behavior:"smooth" });
+};
+$("#btnHome").onclick  = () => {
+  if(!REC) return;
+  modal("Leave this inspection?",
+    '<p style="margin-top:0">The inspection is saved on this device and will appear in the ' +
+    'saved list. Nothing is lost.</p>',
+    [ { label:"Stay" }, { label:"Leave", pri:true, fn:goHome } ]);
+};
+
+$("#invAdd").onclick = () => { REC.sources.push(blankSource()); touch(); renderInventory(); };
+
+window.addEventListener("beforeunload", () => {
+  if(REC){ clearTimeout(saveTimer); lsSave(REC); }
+});
+
+/* Keep signature canvases crisp when the tablet is rotated. */
+window.addEventListener("orientationchange", () => {
+  setTimeout(() => { if(REC) renderSignatures(); }, 250);
+});
+
+/* Autosave depends on localStorage, which some browsers refuse to grant
+   to a page opened directly from a file:// path. Fail loudly rather than
+   silently losing an inspection. */
+function storageAvailable(){
+  try{
+    const k = "radinsp.probe";
+    localStorage.setItem(k, "1");
+    const ok = localStorage.getItem(k) === "1";
+    localStorage.removeItem(k);
+    return ok;
+  }catch(e){ return false; }
+}
+
+renderPicker();
+
+if(!storageAvailable()){
+  $("#saveTxt").textContent = "AUTOSAVE UNAVAILABLE";
+  $("#saveDot").style.background = "var(--bad)";
+  modal("Autosave unavailable",
+    '<div class="warnbox"><b>This browser is refusing local storage to the page.</b> ' +
+    'Nothing will be saved, and closing the tab will lose the inspection.</div>' +
+    '<p style="margin-top:0">Open the file in Chrome or Firefox, or finish in one sitting and ' +
+    '<b>Export JSON</b> before closing.</p>',
+    [ { label:"Continue", pri:true } ]);
+} else {
+  bootPrompt();
+}
+
+</script>
+</body>
+</html>
