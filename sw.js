@@ -1,8 +1,8 @@
 /* Offline cache for the hosted copy of the inspection checklist.
    Cache-first: once installed, the tool loads with no connection at all.
    Bump CACHE when index.html changes so clients pick up the new version. */
-const CACHE = "rad-inspection-v3.1";
-const SHELL = ["./", "./index.html"];
+const CACHE = "rad-inspection-v3.2";
+const SHELL = ["./", "./index.html", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(
