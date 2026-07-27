@@ -67,9 +67,18 @@ marked `END DATA BLOCK` needs touching to add or reword an item.
 
 ## Using it on iPad
 
-Open the URL above in Safari, then Share → **Add to Home Screen**. Opening a
-downloaded copy from the Files app will not work: iPadOS previews local HTML
-without running JavaScript, and the page will tell you so.
+Open the URL above in Safari, then Share → **Add to Home Screen**.
+
+A service worker caches the page on first visit, so it then loads and runs with
+no connection at all. Inspections autosave to browser storage and the PDF and
+JSON exports both work through the iOS share sheet.
+
+**Do not download the file and open it from the Files app.** iPadOS previews
+local HTML without running JavaScript, so nothing will work — the page detects
+this and says so. The download is for desktop and USB-stick use.
+
+Browser storage is not permanent: iOS can reclaim it after long periods of
+disuse. Export the JSON for anything you need to keep.
 
 ## Not a regulatory product
 
